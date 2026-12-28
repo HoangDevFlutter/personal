@@ -35,44 +35,85 @@
     return a;
   }
 
-  function show(id, nodes) {
+  // Đưa nội dung vào mục và cho mục đó hiện ra. Không có nội dung thì mục vẫn ẩn.
+  function fill(id, nodes) {
     if (!nodes.length) return;
     var section = document.getElementById(id);
-    section.querySelector("[data-list]").append.apply(
-      section.querySelector("[data-list]"), nodes);
+    var list = section.querySelector("[data-list]");
+    list.append.apply(list, nodes);
+    list.hidden = false;
     section.hidden = false;
+  }
 
-    var item = link("#" + id);
+  function each(items, build) {
+    return (items || []).map(build);
+  }
+
+  function entry(period, title, place, points) {
+    return el("li", "", [
+      el("p", "period", [text(period)]),
+      el("div", "", [
+        el("h3", "", [text(title)]),
+        el("p", "place", [text(place)]),
+        points && points.length && el("ul", "", each(points, function (point) {
+          return el("li", "", [text(point)]);
+        })),
+      ]),
+    ]);
+  }
+
+  fill("about", each(content.about, function (paragraph) {
+    return el("p", "", [text(paragraph)]);
+  }));
+
+  fill("skills", each(content.skills, function (group) {
+    return el("div", "", [
+      el("dt", "", [text(group.name)]),
+      el("dd", "", [document.createTextNode(group.items.join(", "))]),
+    ]);
+  }));
+
+  fill("projects", each(content.projects, function (project) {
+    var image = null;
+    if (project.image) {
+      image = el("img");
+      image.src = project.image;
+      image.alt = "";
+      image.loading = "lazy";
+    }
+    var name = text(project.name);
+    return el("article", "", [
+      image,
+      el("h3", "", [project.url ? link(project.url, name) : name]),
+      project.role && el("p", "place", [text(project.role)]),
+      project.description && el("p", "", [text(project.description)]),
+      project.tech && el("p", "tech", [document.createTextNode(project.tech.join(", "))]),
+    ]);
+  }));
+
+  fill("experience", each(content.experience, function (job) {
+    return entry(job.period, job.role, job.company, job.points);
+  }));
+
+  fill("education", each(content.education, function (item) {
+    return entry(item.period, item.degree, item.school);
+  }));
+
+  if (content.email) {
+    var email = document.getElementById("email");
+    email.append(link("mailto:" + content.email, text(content.email)));
+    email.hidden = false;
+  }
+
+  // Menu gồm đúng những mục đang hiện, theo thứ tự trên trang.
+  document.querySelectorAll("main section[id]:not([hidden])").forEach(function (section) {
+    var item = el("a");
+    item.href = "#" + section.id;
     section.querySelectorAll("h2 > span").forEach(function (span) {
       item.append(span.cloneNode(true));
     });
     document.getElementById("nav").append(item);
-  }
-
-  show("projects", (content.projects || []).map(function (project) {
-    var name = text(project.name);
-    return el("article", "", [
-      el("h3", "", [project.url ? link(project.url, name) : name]),
-      project.description && el("p", "", [text(project.description)]),
-    ]);
-  }));
-
-  show("experience", (content.experience || []).map(function (job) {
-    return el("li", "", [
-      el("p", "period", [text(job.period)]),
-      el("div", "", [
-        el("h3", "", [text(job.role)]),
-        el("p", "company", [text(job.company)]),
-        job.description && el("p", "", [text(job.description)]),
-      ]),
-    ]);
-  }));
-
-  show("skills", content.skills && content.skills.length
-    ? [document.createTextNode(content.skills.join(", "))] : []);
-
-  show("contact", content.email
-    ? [link("mailto:" + content.email, text(content.email))] : []);
+  });
 
   // Video trận đấu chỉ chạy khi đang ở trong màn hình, và luôn có nút dừng.
   var video = document.getElementById("battle");

@@ -4,7 +4,7 @@ Trang cá nhân của Hoàng. HTML, CSS và JavaScript thuần, không cần cà
 
 ## Sửa nội dung
 
-- Dự án khác, kinh nghiệm, kỹ năng, email: sửa trong `content.js`. Mục nào để trống thì không hiện lên trang.
+- Giới thiệu, kỹ năng, dự án, kinh nghiệm, học vấn, email: sửa trong `content.js`. Mục nào để trống thì không hiện lên trang.
 - Tên, câu giới thiệu, phần game, link GitHub: sửa trong `index.html`. Mỗi câu có bản `lang="vi"` và `lang="en"`.
 - Màu và cỡ chữ: các biến ở đầu `styles.css`.
 

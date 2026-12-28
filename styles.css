@@ -26,7 +26,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-h1, h2, h3, p, ol { margin: 0; padding: 0; }
+h1, h2, h3, p, ol, dl { margin: 0; padding: 0; }
 ol { list-style: none; }
 [hidden] { display: none !important; }
 
@@ -167,8 +167,61 @@ a:hover { color: var(--accent); }
 .button:active { transform: translateY(1px); }
 .button:focus-visible { border-radius: var(--radius); }
 
-/* Game */
-.game { padding: clamp(1rem, 2vw, 2rem) var(--gutter) 0; }
+/* Các mục của CV: tên mục bên trái, nội dung bên phải */
+.row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 3fr;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter);
+}
+.row + .row { padding-top: 0; }
+.row h2, .projects h2 {
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.row h3, .cards h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
+
+.about { display: grid; gap: 1.25rem; }
+.about p { max-width: 34ch; font-size: clamp(1.375rem, 2.5vw, 2.125rem); line-height: 1.45; letter-spacing: -0.015em; }
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.75rem clamp(2rem, 4vw, 4rem);
+  margin: 0;
+}
+.skills dt { color: var(--muted); }
+.skills dd { margin: 0.25rem 0 0; font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+
+.timeline { display: grid; gap: 2.5rem; }
+.timeline > li { display: grid; grid-template-columns: 10rem 1fr; gap: 0.25rem 2rem; }
+.timeline .period { padding-top: 0.2rem; }
+.period, .place, .tech { color: var(--muted); }
+.timeline ul { list-style: disc; max-width: 60ch; margin: 0.75rem 0 0; padding-left: 1.1rem; }
+.timeline ul li + li { margin-top: 0.375rem; }
+
+/* Dự án */
+.projects { padding: 0 var(--gutter) clamp(1.5rem, 3vw, 2.5rem); }
+.projects h2 { margin-bottom: 1.5rem; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
+  padding: clamp(2rem, 4vw, 3.5rem) 0 1rem;
+}
+.cards p { max-width: 55ch; }
+.cards p + p, .cards h3 + p:not(.place) { margin-top: 0.5rem; }
+.cards img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
 .panel {
   position: relative;
   isolation: isolate;
@@ -197,7 +250,7 @@ a:hover { color: var(--accent); }
   z-index: -1;
   background: linear-gradient(90deg, rgb(15 17 29 / 0.94), rgb(15 17 29 / 0.78) 55%, rgb(15 17 29 / 0.35));
 }
-.pitch h2 {
+.pitch h3 {
   font-size: clamp(2.5rem, 6vw, 5.25rem);
   font-weight: 800;
   line-height: 1.12;
@@ -229,50 +282,6 @@ a:hover { color: var(--accent); }
 .when-playing, .playing .when-paused { display: none; }
 .playing .when-playing { display: inline; }
 
-/* Bối cảnh */
-.places {
-  display: grid;
-  grid-template: "town lava lava" 1fr "town ice abyss" 1fr "night night abyss" 1fr / 1fr 1fr 1fr;
-  gap: clamp(1rem, 2vw, 1.75rem);
-  height: min(82vw, 78rem);
-}
-.places figure { display: flex; flex-direction: column; min-height: 0; margin: 0; }
-.places div { flex: 1; min-height: 0; border-radius: var(--radius); overflow: hidden; }
-.places img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.places figcaption { padding-top: 0.5rem; color: var(--muted); font-size: 0.9375rem; }
-.town { grid-area: town; }
-.lava { grid-area: lava; }
-.ice { grid-area: ice; }
-.abyss { grid-area: abyss; }
-.night { grid-area: night; }
-
-/* Sáu cấp của thành */
-.lead { color: var(--muted); font-size: 1.125rem; }
-.section h2:has(+ .lead) { margin-bottom: 0.75rem; }
-.keeps {
-  display: grid;
-  grid-template-columns: 283fr 317fr 369fr 372fr 379fr 397fr;
-  align-items: end;
-  gap: clamp(0.5rem, 1.5vw, 1.5rem);
-  margin-top: 2.5rem;
-}
-.keeps img { width: 100%; height: auto; }
-
-/* Phim */
-.films {
-  display: flex;
-  gap: 1rem;
-  margin: 0 calc(var(--gutter) * -1) 2rem;
-  padding: 0 var(--gutter) 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--gutter);
-  scrollbar-width: thin;
-  scrollbar-color: var(--muted) transparent;
-}
-.films:focus-visible { outline-offset: -3px; }
-.films img { flex: none; width: clamp(11rem, 19vw, 17rem); height: auto; border-radius: var(--radius); scroll-snap-align: start; }
-
 /* Cuối trang */
 .end {
   display: flex;
@@ -282,44 +291,13 @@ a:hover { color: var(--accent); }
   padding: clamp(3rem, 8vw, 7rem) var(--gutter) clamp(2rem, 5vw, 4rem);
 }
 .end p { color: var(--muted); font-size: 1.125rem; }
-.end a {
+.end .handle {
   max-width: 100%;
   font-size: clamp(1.75rem, 7.4vw, 7rem);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.045em;
   text-decoration: none;
-}
-
-/* Các mục nội dung */
-.section { padding: clamp(3rem, 6vw, 5.5rem) var(--gutter); }
-.section h2 {
-  margin-bottom: clamp(1.75rem, 4vw, 3rem);
-  font-size: clamp(2rem, 5vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-.section h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.35; }
-.section p { max-width: 60ch; }
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 2.5rem clamp(2rem, 5vw, 5rem);
-}
-.projects p, .company, .period { color: var(--muted); }
-.projects p { margin-top: 0.5rem; }
-
-.jobs { display: grid; gap: 2.5rem; }
-.jobs li { display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 0.5rem 2rem; }
-.jobs h3 + .company { margin-bottom: 0.5rem; }
-
-.section .skills, .section .contact {
-  max-width: 40ch;
-  font-size: clamp(1.25rem, 2.4vw, 1.875rem);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
 }
 
 @media (max-width: 800px) {
@@ -338,14 +316,13 @@ a:hover { color: var(--accent); }
   .panel { grid-template-columns: 1fr; }
   .panel::before { background: rgb(15 17 29 / 0.8); }
   .battle { width: min(100%, 20rem); margin-inline: auto; }
-  .places { grid-template: "lava lava" auto "town abyss" auto "ice ice" auto "night night" auto / 1fr 1fr; height: auto; }
-  .town div, .abyss div { aspect-ratio: 5 / 8; }
-  .lava div, .ice div, .night div { aspect-ratio: 2; }
-  .keeps { grid-template-columns: repeat(3, 1fr); row-gap: 1.5rem; }
+  .row { grid-template-columns: 1fr; }
+  #nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #nav a { white-space: nowrap; }
 }
 
 @media (max-width: 640px) {
-  .jobs li { grid-template-columns: 1fr; }
+  .timeline > li { grid-template-columns: 1fr; }
 }
 
 /* Dấu huyền rơi vào chữ a, rồi các nhân vật bước lên */
@@ -357,13 +334,6 @@ a:hover { color: var(--accent); }
   }
   @keyframes rise {
     from { transform: translateY(18%); }
-  }
-
-  @supports (animation-timeline: view()) {
-    .places img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
-    @keyframes settle {
-      from { transform: scale(1.12); }
-    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
