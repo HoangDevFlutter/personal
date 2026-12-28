@@ -249,6 +249,8 @@ window.CONTENT = {
 
   // Ways to get in touch. Everything here is shown publicly.
   contact: [
+    { label: "Email", text: "hoangnd.works@gmail.com", url: "mailto:hoangnd.works@gmail.com" },
+    { label: "Zalo", text: { vi: "Nhắn tin qua Zalo", en: "Message on Zalo" }, url: "https://zalo.me/0977234092" },
     { label: "GitHub", text: "HoangDevFlutter", url: "https://github.com/HoangDevFlutter" },
   ],
 };

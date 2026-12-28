@@ -17,7 +17,7 @@ CV-style personal site for a mobile developer, published with GitHub Pages. See 
 - **Color:** cream background, dark ink and one blue accent, as set by the variables at the top of `styles.css`. Do not add a second accent.
 - **Shape:** 20px radius for tiles and images, full pills for buttons, menus and tags.
 - **Typography:** exactly three typefaces, each with one job. Bricolage Grotesque for the name and headings, Be Vietnam Pro for body text, menus and buttons, JetBrains Mono for technologies and dates. Do not add another typeface.
-- **Privacy:** the site and repository are public. Never add an email address, phone number, home address, birth date or the original CV file.
+- **Privacy:** the site and repository are public. The owner approved showing the work email and a Zalo link in the contact section; the phone number appears only inside that link. Never add a home address, birth date or the original CV file.
 - **Naming:** the music app is called "Melofi", not "Melo".
 - **Testing:** no test suite or linter. Check changes in a browser at desktop and mobile widths, in both languages and both themes, with no console errors or horizontal overflow.
 
