@@ -1,26 +1,26 @@
 # personal
 
-Trang cá nhân dạng CV của Nguyễn Đình Hoàng. HTML, CSS và JavaScript thuần, không cần cài đặt hay build.
+CV-style personal site of Nguyễn Đình Hoàng, live at https://hoangdevflutter.github.io/personal/. Plain HTML, CSS and JavaScript with no install or build step.
 
-## Sửa nội dung
+## Editing content
 
-- Giới thiệu, kỹ năng, dự án, kinh nghiệm, học vấn, giải thưởng, email: sửa trong `content.js`. Học vấn, giải thưởng và email để trống thì không hiện lên trang.
-- Tên, câu chào, các ô minh họa, phần game, link GitHub: sửa trong `index.html`. Mỗi câu có bản `lang="vi"` và `lang="en"`.
-- Màu và cỡ chữ: các biến ở đầu `styles.css`.
+- `content.js`: about, skills, experience, projects, education, awards and email. Education, awards and email are hidden when left empty.
+- `index.html`: name, greeting, illustrated tiles, game feature and GitHub links. Every sentence has a `lang="vi"` and a `lang="en"` version.
+- `styles.css`: colors are variables at the top of the file.
 
-## Hình và font
+## Images and fonts
 
-- `assets/game/`: hình và video từ game Tro Tàn Hắc Thạch, chép từ repo `ashes-of-blackstone-page`. © HoangDevFlutter, giữ mọi quyền.
-- `assets/fonts/`: Be Vietnam Pro, giấy phép SIL Open Font License 1.1.
+- `assets/game/`: images and video from the game Ashes of Blackstone (Tro Tàn Hắc Thạch), copied from the `ashes-of-blackstone-page` repository. © HoangDevFlutter, all rights reserved.
+- `assets/fonts/`: Be Vietnam Pro, SIL Open Font License 1.1.
 
-## Xem trên máy
+## Running locally
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Rồi mở http://localhost:8000.
+Then open http://localhost:8000.
 
-## Đưa lên GitHub Pages
+## Deployment
 
-Vào Settings > Pages, chọn Deploy from a branch, nhánh `main`, thư mục `/ (root)`.
+GitHub Pages publishes the root folder of the `main` branch on every push.
