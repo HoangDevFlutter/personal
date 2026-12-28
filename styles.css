@@ -7,7 +7,7 @@
   --bg: #f3f5f8;
   --ink: #12161d;
   --muted: #535c6a;
-  --line: #d5dae2;
+  --surface: #e6eaf1;
   --accent: #2456d6;
   --on-accent: #f7f9ff;
   --gutter: clamp(1.25rem, 4vw, 4rem);
@@ -19,7 +19,7 @@
     --bg: #0f1217;
     --ink: #e9edf3;
     --muted: #9aa4b2;
-    --line: #29303a;
+    --surface: #191e26;
     --accent: #86a8ff;
     --on-accent: #0f1217;
   }
@@ -184,35 +184,52 @@ a:hover { color: var(--accent); }
 .row h3, .cards h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.015em; }
 
 .about { display: grid; gap: 1.25rem; }
-.about p { max-width: 34ch; font-size: clamp(1.375rem, 2.5vw, 2.125rem); line-height: 1.45; letter-spacing: -0.015em; }
+.about p { max-width: 62ch; font-size: 1.125rem; line-height: 1.7; }
+.about p:first-child { max-width: 36ch; font-size: clamp(1.375rem, 2.3vw, 2rem); line-height: 1.45; letter-spacing: -0.015em; }
 
 .skills {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: 1.75rem clamp(2rem, 4vw, 4rem);
   margin: 0;
 }
 .skills dt { color: var(--muted); }
-.skills dd { margin: 0.25rem 0 0; font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+.skills dd { margin: 0.25rem 0 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.5; }
 
 .timeline { display: grid; gap: 2.5rem; }
-.timeline > li { display: grid; grid-template-columns: 10rem 1fr; gap: 0.25rem 2rem; }
+.timeline > li { display: grid; grid-template-columns: 11.5rem 1fr; gap: 0.25rem 2rem; }
 .timeline .period { padding-top: 0.2rem; }
 .period, .place, .tech { color: var(--muted); }
-.timeline ul { list-style: disc; max-width: 60ch; margin: 0.75rem 0 0; padding-left: 1.1rem; }
-.timeline ul li + li { margin-top: 0.375rem; }
+.row ul, .cards ul { max-width: 62ch; margin: 0.75rem 0 0; padding-left: 1.1rem; list-style: disc; }
+.row ul li + li, .cards ul li + li { margin-top: 0.375rem; }
+.row li::marker, .cards li::marker { color: var(--accent); }
 
 /* Dự án */
 .projects { padding: 0 var(--gutter) clamp(1.5rem, 3vw, 2.5rem); }
 .projects h2 { margin-bottom: 1.5rem; }
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
-  padding: clamp(2rem, 4vw, 3.5rem) 0 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  margin-bottom: clamp(1rem, 1.6vw, 1.5rem);
 }
-.cards p { max-width: 55ch; }
-.cards p + p, .cards h3 + p:not(.place) { margin-top: 0.5rem; }
+.cards article {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.cards .summary { margin-top: 0.75rem; font-weight: 700; }
+.cards .tech { margin-top: auto; padding-top: 1.25rem; font-size: 0.9375rem; }
+
+/* Đúng năm dự án: hai thẻ rộng ở trên, ba thẻ ở dưới */
+@media (min-width: 1100px) {
+  .cards:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .cards:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .cards:has(> :nth-child(5):last-child) > :nth-child(-n + 2) { grid-column: span 3; }
+}
+
 .cards img {
   display: block;
   width: 100%;

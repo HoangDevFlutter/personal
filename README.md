@@ -1,10 +1,10 @@
 # personal
 
-Trang cá nhân của Hoàng. HTML, CSS và JavaScript thuần, không cần cài đặt hay build.
+Trang cá nhân dạng CV của Nguyễn Đình Hoàng. HTML, CSS và JavaScript thuần, không cần cài đặt hay build.
 
 ## Sửa nội dung
 
-- Giới thiệu, kỹ năng, dự án, kinh nghiệm, học vấn, email: sửa trong `content.js`. Mục nào để trống thì không hiện lên trang.
+- Giới thiệu, kỹ năng, dự án, kinh nghiệm, học vấn, giải thưởng, email: sửa trong `content.js`. Mục nào để trống thì không hiện lên trang.
 - Tên, câu giới thiệu, phần game, link GitHub: sửa trong `index.html`. Mỗi câu có bản `lang="vi"` và `lang="en"`.
 - Màu và cỡ chữ: các biến ở đầu `styles.css`.
 

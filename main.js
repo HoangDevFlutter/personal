@@ -2,8 +2,8 @@
   var root = document.documentElement;
   var content = window.CONTENT || {};
   var titles = {
-    vi: "Hoàng, lập trình viên Flutter",
-    en: "Hoàng, Flutter developer",
+    vi: "Nguyễn Đình Hoàng, Mobile Developer",
+    en: "Nguyễn Đình Hoàng, Mobile Developer",
   };
 
   function el(tag, className, children) {
@@ -49,15 +49,19 @@
     return (items || []).map(build);
   }
 
+  function bullets(points) {
+    return points && points.length && el("ul", "", each(points, function (point) {
+      return el("li", "", [text(point)]);
+    }));
+  }
+
   function entry(period, title, place, points) {
     return el("li", "", [
       el("p", "period", [text(period)]),
       el("div", "", [
         el("h3", "", [text(title)]),
         el("p", "place", [text(place)]),
-        points && points.length && el("ul", "", each(points, function (point) {
-          return el("li", "", [text(point)]);
-        })),
+        bullets(points),
       ]),
     ]);
   }
@@ -69,7 +73,9 @@
   fill("skills", each(content.skills, function (group) {
     return el("div", "", [
       el("dt", "", [text(group.name)]),
-      el("dd", "", [document.createTextNode(group.items.join(", "))]),
+      el("dd", "", group.items.reduce(function (nodes, item, index) {
+        return nodes.concat(index ? ", " : [], text(item));
+      }, [])),
     ]);
   }));
 
@@ -85,8 +91,9 @@
     return el("article", "", [
       image,
       el("h3", "", [project.url ? link(project.url, name) : name]),
-      project.role && el("p", "place", [text(project.role)]),
-      project.description && el("p", "", [text(project.description)]),
+      project.period && el("p", "period", [text(project.period)]),
+      project.description && el("p", "summary", [text(project.description)]),
+      bullets(project.points),
       project.tech && el("p", "tech", [document.createTextNode(project.tech.join(", "))]),
     ]);
   }));
@@ -97,6 +104,10 @@
 
   fill("education", each(content.education, function (item) {
     return entry(item.period, item.degree, item.school);
+  }));
+
+  fill("awards", each(content.awards, function (award) {
+    return entry(award.period, award.title, award.note);
   }));
 
   if (content.email) {
