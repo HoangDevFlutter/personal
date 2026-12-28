@@ -2,7 +2,8 @@
   const LANGUAGES = ["vi", "en"];
   // A thin line just above the middle of the viewport decides which section is current.
   const CURRENT_SECTION_MARGIN = "-45% 0px -54% 0px";
-  const VIDEO_VISIBLE_RATIO = 0.35;
+  // Start months are written as YYYY-MM.
+  const YEAR_LENGTH = 4;
 
   const root = document.documentElement;
   const content = window.CONTENT;
@@ -41,51 +42,87 @@
     return createElement("ul", "chips", labels.map((label) => createElement("li", "", [createText(label)])));
   }
 
-  function createDetails(points, isOpen = false) {
+  function createPoint({ label, text }) {
+    return createElement("li", "", [
+      createElement("strong", "point-label", [createText(label)]),
+      createText(text),
+    ]);
+  }
+
+  function createDetails(points) {
     if (!points || !points.length) return null;
-    const details = createElement("details", "", [
+    return createElement("details", "", [
       createElement("summary", "", [
         createElement("span", "when-closed", [createText({ vi: "Xem chi tiết", en: "Show details" })]),
         createElement("span", "when-open", [createText({ vi: "Thu gọn", en: "Hide details" })]),
       ]),
-      createElement("ul", "", points.map((point) => createElement("li", "", [createText(point)]))),
+      createElement("ul", "", points.map(createPoint)),
     ]);
-    details.open = isOpen;
-    return details;
   }
 
-  // A period or group name on the left, content on the right.
-  function createRow(label, children) {
+  // A label on the left, content on the right.
+  function createRow(label, children, labelClass = "row-label") {
     return createElement("article", "row", [
-      createElement("p", "row-label", [createText(label)]),
+      createElement("p", labelClass, [createText(label)]),
       createElement("div", "", children),
     ]);
   }
 
-  function createTitledRow(label, title, subtitle) {
-    return createRow(label, [
+  function createTitledRow(period, title, subtitle) {
+    return createRow(period, [
       createElement("h3", "", [createText(title)]),
       createElement("p", "row-subtitle", [createText(subtitle)]),
+    ], "row-label period");
+  }
+
+  function createJobEntry(job) {
+    return createTimelineEntry("timeline-entry is-job", job, [
+      createElement("h4", "", [createText(job.company)]),
+      createElement("p", "row-subtitle", [createText(job.role)]),
+      createElement("p", "", [createText(job.summary)]),
+      createDetails(job.points),
     ]);
   }
 
-  function createJobRow(job, index) {
-    const [summary, ...morePoints] = job.points || [];
-    const row = createTitledRow(job.period, job.role, job.company);
-    const isNewestJob = index === 0;
-    [summary && createElement("p", "", [createText(summary)]), createDetails(morePoints, isNewestJob)]
-      .filter(Boolean)
-      .forEach((child) => row.lastElementChild.append(child));
-    return row;
-  }
-
-  function createProjectRow(project) {
+  function createProjectEntry(project) {
     const name = createText(project.name);
-    return createRow(project.period, [
-      createElement("h3", "", [project.url ? createLink(project.url, name) : name]),
-      project.description && createElement("p", "", [createText(project.description)]),
+    return createTimelineEntry("timeline-entry", project, [
+      createElement("h4", "", [project.url ? createLink(project.url, name) : name]),
+      createElement("p", "", [createText(project.description)]),
       createChips(project.tech),
       createDetails(project.points),
+    ]);
+  }
+
+  function createTimelineEntry(className, { start }, children) {
+    const year = start.slice(0, YEAR_LENGTH);
+    const element = createElement("li", className, [createElement("p", "period", [year]), ...children]);
+    return { start, year, element };
+  }
+
+  // Entries alternate between both sides of a central axis and are grouped by the year they started.
+  function renderTimeline() {
+    const entries = [...content.projects.map(createProjectEntry), ...content.experience.map(createJobEntry)]
+      .sort((first, second) => second.start.localeCompare(first.start));
+    const entryListsByYear = new Map();
+
+    entries.forEach(({ year, element }) => {
+      if (!entryListsByYear.has(year)) entryListsByYear.set(year, createElement("ol", "timeline-entries"));
+      const entryList = entryListsByYear.get(year);
+      element.style.setProperty("--row", entryList.children.length + 1);
+      entryList.append(element);
+    });
+
+    const timeline = document.getElementById("timeline");
+    entryListsByYear.forEach((entryList, year) => {
+      timeline.append(createElement("h3", "timeline-year", [year]), entryList);
+    });
+  }
+
+  function createContactItem({ label, text, url }) {
+    return createElement("li", "", [
+      createElement("span", "contact-label", [createText(label)]),
+      createLink(url, createText(text)),
     ]);
   }
 
@@ -96,17 +133,11 @@
 
   function renderContent() {
     renderSection("about", (paragraph) => createElement("p", "", [createText(paragraph)]));
-    renderSection("experience", createJobRow);
-    renderSection("projects", createProjectRow);
+    renderTimeline();
     renderSection("skills", (group) => createRow(group.name, [createChips(group.items)]));
     renderSection("education", (study) => createTitledRow(study.period, study.degree, study.school));
     renderSection("awards", (award) => createTitledRow(award.period, award.title, award.note));
-
-    if (content.email) {
-      const emailLine = document.getElementById("email");
-      emailLine.append(createLink(`mailto:${content.email}`, createText(content.email)));
-      emailLine.hidden = false;
-    }
+    renderSection("contact", createContactItem);
   }
 
   function highlightCurrentSection() {
@@ -121,37 +152,7 @@
         else link.removeAttribute("aria-current");
       });
     }, { rootMargin: CURRENT_SECTION_MARGIN });
-    document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
-  }
-
-  // The battle video plays only while on screen and always offers a pause button.
-  function setUpBattleVideo() {
-    const video = document.getElementById("battle");
-    const toggleButton = document.getElementById("battle-toggle");
-    let isStoppedByUser = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function playVideo() {
-      video.play().catch((error) => {
-        // Scrolling away before playback starts aborts the request, which is expected.
-        if (error.name !== "AbortError") console.warn("The battle video could not start.", error);
-      });
-    }
-
-    ["play", "pause"].forEach((eventName) => {
-      video.addEventListener(eventName, () => toggleButton.classList.toggle("playing", !video.paused));
-    });
-    toggleButton.hidden = false;
-    toggleButton.addEventListener("click", () => {
-      isStoppedByUser = !video.paused;
-      if (isStoppedByUser) video.pause();
-      else playVideo();
-    });
-
-    new IntersectionObserver((entries) => {
-      const isVisible = entries[entries.length - 1].isIntersecting;
-      if (!isVisible) video.pause();
-      else if (!isStoppedByUser) playVideo();
-    }, { threshold: VIDEO_VISIBLE_RATIO }).observe(video);
+    document.querySelectorAll("main > section, footer").forEach((section) => observer.observe(section));
   }
 
   function savePreference(key, preference) {
@@ -193,7 +194,6 @@
 
   renderContent();
   highlightCurrentSection();
-  setUpBattleVideo();
   setUpLanguageSwitch();
   setUpThemeToggle();
 })();

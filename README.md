@@ -4,14 +4,14 @@ CV-style personal site of Nguyễn Đình Hoàng, live at https://hoangdevflutte
 
 ## Editing content
 
-- `content.js`: about, skills, experience, projects, education, awards and email. Education, awards and email are hidden when left empty.
-- `index.html`: name, greeting, illustrated tiles, game feature and GitHub links. Every sentence has a `lang="vi"` and a `lang="en"` version.
-- `styles.css`: colors are variables at the top of the file.
+- `content.js`: about, skills, experience, projects, education, awards and contact links. Experience and projects share one timeline, placed by their `start` month.
+- `index.html`: name, greeting, illustrated tiles, personal projects and the contact message. Every sentence has a `lang="vi"` and a `lang="en"` version.
+- `styles.css`: colors and typefaces are variables at the top of the file.
 
 ## Images and fonts
 
-- `assets/game/`: images and video from the game Ashes of Blackstone (Tro Tàn Hắc Thạch), copied from the `ashes-of-blackstone-page` repository. © HoangDevFlutter, all rights reserved.
-- `assets/fonts/`: Be Vietnam Pro, SIL Open Font License 1.1.
+- `assets/game/`: one image from the game Ashes of Blackstone (Tro Tàn Hắc Thạch), copied from the `ashes-of-blackstone-page` repository. © HoangDevFlutter, all rights reserved.
+- `assets/fonts/`: Be Vietnam Pro, Bricolage Grotesque and JetBrains Mono, SIL Open Font License 1.1.
 
 ## Running locally
 

@@ -9,7 +9,14 @@ CV-style personal site for a mobile developer, published with GitHub Pages. See 
 - **Structure:** `content.js` holds CV data, `main.js` renders it and handles interaction, `index.html` holds the page structure and hand-written sections, `styles.css` holds all styling.
 - **Hosting:** GitHub Pages from the root of `main`. Keep asset paths relative because the site lives under `/personal/`.
 - **Display language:** Vietnamese and English. Every visible sentence needs both versions. Vietnamese belongs only in displayed text.
+- **Audience focus:** the owner is a software engineer. Software skills and work projects lead; the game never appears in the hero or above work projects.
+- **Page order:** hero, about, skills, experience and projects, education, personal projects, then contact. The game is one small entry in personal projects.
 - **Design:** keep the current horizon hero, floating pill menu, tiles and expandable rows, in both light and dark themes. Ask before changing the visual direction.
+- **Timeline:** experience and work projects share one section. A year axis runs down the middle and entries branch to alternating sides like a fishbone. On phones the axis moves to the left edge. A filled dot marks a job, a hollow dot a project. Entries show only the year they started, never months or team size.
+- **Ending:** the page ends with contact details, not with an oversized name.
+- **Color:** cream background, dark ink and one blue accent, as set by the variables at the top of `styles.css`. Do not add a second accent.
+- **Shape:** 20px radius for tiles and images, full pills for buttons, menus and tags.
+- **Typography:** exactly three typefaces, each with one job. Bricolage Grotesque for the name and headings, Be Vietnam Pro for body text, menus and buttons, JetBrains Mono for technologies and dates. Do not add another typeface.
 - **Privacy:** the site and repository are public. Never add an email address, phone number, home address, birth date or the original CV file.
 - **Naming:** the music app is called "Melofi", not "Melo".
 - **Testing:** no test suite or linter. Check changes in a browser at desktop and mobile widths, in both languages and both themes, with no console errors or horizontal overflow.

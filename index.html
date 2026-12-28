@@ -10,6 +10,8 @@
   <meta property="og:description" content="Nguyễn Đình Hoàng, Mobile Developer với hơn 2 năm kinh nghiệm phát triển ứng dụng Flutter.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/be-vietnam-pro-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque-700-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque-700-vietnamese.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script>
     // Apply the saved language and theme before first paint to avoid a flash.
@@ -36,9 +38,9 @@
     <a class="brand" href="#top" aria-label="Nguyễn Đình Hoàng"><i class="mark"></i></a>
     <nav class="pill" id="nav" aria-label="Menu">
       <a href="#about"><span lang="vi">Giới thiệu</span><span lang="en">About</span></a>
+      <a href="#skills"><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></a>
       <a href="#experience"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a>
-      <a href="#projects"><span lang="vi">Dự án</span><span lang="en">Projects</span></a>
-      <a href="#background"><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></a>
+      <a href="#contact"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></a>
     </nav>
     <div class="controls">
       <div class="pill" role="group" aria-label="Ngôn ngữ / Language">
@@ -52,11 +54,6 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="sky" aria-hidden="true"><i class="glow"></i><i class="planet"></i></div>
-      <a class="notice" href="#projects">
-        <b>Game</b>
-        <span lang="vi">Chơi Tro Tàn Hắc Thạch trên web</span>
-        <span lang="en">Play Ashes of Blackstone online</span>
-      </a>
       <h1>
         <span class="hello"><span lang="vi">Xin chào, mình là</span><span lang="en">Hello, I'm</span></span>
         <span class="full-name">Nguyễn Đình Hoàng</span>
@@ -66,7 +63,7 @@
         <span lang="en">Mobile Developer, 2+ years building Flutter&nbsp;apps.</span>
       </p>
       <div class="actions">
-        <a class="button main" href="#projects"><span lang="vi">Xem dự án</span><span lang="en">See projects</span><i aria-hidden="true">→</i></a>
+        <a class="button main" href="#experience"><span lang="vi">Xem dự án</span><span lang="en">See projects</span><i aria-hidden="true">→</i></a>
         <a class="button" href="https://github.com/HoangDevFlutter">GitHub</a>
       </div>
     </section>
@@ -121,59 +118,50 @@
       </div>
     </section>
 
+    <section id="skills" class="wrap">
+      <h2><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></h2>
+      <div data-fill="skills"></div>
+    </section>
+
     <section id="experience" class="wrap">
-      <h2><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></h2>
-      <div data-fill="experience"></div>
+      <h2><span lang="vi">Kinh nghiệm và dự án</span><span lang="en">Experience and projects</span></h2>
+      <div class="timeline" id="timeline"></div>
     </section>
 
-    <section id="projects" class="wrap">
-      <h2><span lang="vi">Dự án</span><span lang="en">Projects</span></h2>
-      <article class="feature">
-        <div class="stage">
-          <img class="backdrop" src="assets/game/gate.webp" width="1812" height="916" alt="" loading="lazy">
-          <img class="hero-left" src="assets/game/rina.webp" width="323" height="645" alt="" loading="lazy">
-          <img class="hero-right" src="assets/game/bram.webp" width="334" height="645" alt="" loading="lazy">
-          <video id="battle" src="assets/game/battle.mp4" poster="assets/game/battle.webp" width="720" height="1400" muted loop playsinline preload="none"></video>
-          <button type="button" id="battle-toggle" hidden>
-            <span class="when-paused"><span lang="vi">Phát</span><span lang="en">Play</span></span>
-            <span class="when-playing"><span lang="vi">Dừng</span><span lang="en">Pause</span></span>
-          </button>
-        </div>
-        <div class="pitch">
-          <h3><span lang="vi">Tro Tàn Hắc Thạch</span><span lang="en">Ashes of Blackstone</span></h3>
-          <p>
-            <span lang="vi">Game thủ thành ghép tướng, chơi màn hình dọc ngay trên trình duyệt.</span>
-            <span lang="en">A portrait defense game about merging heroes, played right in the browser.</span>
-          </p>
-          <ul>
-            <li><span lang="vi">Triệu hồi anh hùng, ghép tướng giống nhau và giữ cổng thành trước từng đợt thú dữ.</span><span lang="en">Summon heroes, merge matching ones and hold the gate against waves of beasts.</span></li>
-            <li><span lang="vi">124 anh hùng, 41 vị thần và 12 phim ngắn kể chuyện.</span><span lang="en">124 heroes, 41 gods and 12 short story films.</span></li>
-            <li><span lang="vi">Miễn phí, không cần cài đặt hay đăng ký.</span><span lang="en">Free, nothing to install and no sign-up. The game is in Vietnamese.</span></li>
-          </ul>
-          <div class="actions">
-            <a class="button main" href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/choi/"><span lang="vi">Chơi ngay</span><span lang="en">Play now</span><i aria-hidden="true">→</i></a>
-            <a class="button" href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/"><span lang="vi">Trang game</span><span lang="en">Game site</span></a>
-          </div>
-        </div>
-      </article>
-      <div data-fill="projects"></div>
-    </section>
-
-    <section id="background" class="wrap">
-      <h2><span lang="vi">Kỹ năng và học vấn</span><span lang="en">Skills and education</span></h2>
-      <div class="skills" data-fill="skills"></div>
+    <section id="education" class="wrap">
+      <h2><span lang="vi">Học vấn</span><span lang="en">Education</span></h2>
       <div data-fill="education"></div>
       <div data-fill="awards"></div>
     </section>
+
+    <section id="personal-projects" class="wrap">
+      <h2><span lang="vi">Dự án cá nhân</span><span lang="en">Personal projects</span></h2>
+      <article class="personal-project">
+        <img src="assets/game/gate.webp" width="1812" height="916" alt="" loading="lazy">
+        <div>
+          <h3><span lang="vi">Tro Tàn Hắc Thạch</span><span lang="en">Ashes of Blackstone</span></h3>
+          <p>
+            <span lang="vi">Game thủ thành ghép tướng, chơi miễn phí ngay trên trình duyệt.</span>
+            <span lang="en">A defense game about merging heroes, free to play in the browser. The game is in Vietnamese.</span>
+          </p>
+          <p class="links">
+            <a href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/choi/"><span lang="vi">Chơi ngay</span><span lang="en">Play now</span></a>
+            <a href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/"><span lang="vi">Trang game</span><span lang="en">Game site</span></a>
+          </p>
+        </div>
+      </article>
+    </section>
   </main>
 
-  <footer>
-    <div class="wrap closing">
-      <p><span lang="vi">Code và các dự án mới của mình nằm trên GitHub.</span><span lang="en">My code and new projects live on GitHub.</span></p>
-      <a class="handle" href="https://github.com/HoangDevFlutter">HoangDevFlutter</a>
-      <p id="email" hidden></p>
+  <footer id="contact">
+    <div class="wrap">
+      <h2><span lang="vi">Liên hệ</span><span lang="en">Contact</span></h2>
+      <p>
+        <span lang="vi">Bạn cần một Mobile Developer cho dự án Flutter? Hãy liên hệ với mình.</span>
+        <span lang="en">Need a mobile developer for a Flutter project? Get in touch.</span>
+      </p>
+      <ul class="contact-list" data-fill="contact"></ul>
     </div>
-    <div class="giant" aria-hidden="true">Hoàng</div>
   </footer>
 
   <script src="content.js"></script>

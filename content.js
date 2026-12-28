@@ -1,4 +1,4 @@
-// CV content rendered by main.js. Leave education, awards or email empty to hide them.
+// CV content rendered by main.js. Leave a list empty to hide its entries.
 // Use { vi: "...", en: "..." } for translated text and a plain string for text shared by both languages.
 window.CONTENT = {
   // Large opening statement. The illustrated tiles below it live in index.html.
@@ -24,90 +24,203 @@ window.CONTENT = {
     { name: { vi: "Ngoại ngữ", en: "Languages" }, items: [{ vi: "Tiếng Anh đọc hiểu", en: "English (reading)" }] },
   ],
 
-  // Jobs, newest first.
-  // The first point is always visible; the rest are collapsed under "Show details".
+  // Jobs and work projects share one timeline, sorted by "start" (YYYY-MM), newest first. Only the year is shown.
+  // "summary" is always visible. "points" are collapsed under "Show details"; each one names a piece of work and explains it.
   experience: [
     {
       role: "Mobile Developer",
       company: { vi: "Công ty Cổ phần Phần mềm Mirai Việt Nam", en: "Mirai Vietnam Software JSC" },
-      period: { vi: "08/2025 đến nay", en: "08/2025 to present" },
+      start: "2025-08",
+      summary: { vi: "Phát triển và bảo trì ứng dụng nhắn tin cho khách hàng Nhật Bản.", en: "Develop and maintain a messaging app for a client in Japan." },
       points: [
-        { vi: "Phát triển và bảo trì ứng dụng nhắn tin cho khách hàng Nhật Bản.", en: "Develop and maintain a messaging app for a client in Japan." },
-        { vi: "Tích hợp và bảo trì Linphone SDK (VoIP/SIP) trong ứng dụng React Native trên iOS và Android: cấu hình build native, quyền hệ thống, luồng cuộc gọi nền.", en: "Integrate and maintain the Linphone SDK (VoIP/SIP) in a React Native app on iOS and Android: native build setup, system permissions, background calls." },
-        { vi: "Tự học React Native và vào dự án thật sau một tuần.", en: "Taught myself React Native and joined the live project after one week." },
+        {
+          label: { vi: "Gọi thoại VoIP", en: "VoIP calls" },
+          text: { vi: "Tích hợp và bảo trì Linphone SDK (VoIP/SIP) trong ứng dụng React Native, chạy trên cả iOS và Android.", en: "Integrate and maintain the Linphone SDK (VoIP/SIP) in a React Native app on both iOS and Android." },
+        },
+        {
+          label: { vi: "Cuộc gọi nền", en: "Background calls" },
+          text: { vi: "Cấu hình build native, background mode và quyền hệ thống cho luồng cuộc gọi nền.", en: "Set up native builds, background modes and system permissions for the background call flow." },
+        },
+        {
+          label: { vi: "Xử lý lỗi native", en: "Native debugging" },
+          text: { vi: "Sửa lỗi build, lần theo luồng logic trong mã Swift và Kotlin có sẵn để khoanh vùng và sửa lỗi.", en: "Fix build errors and trace the logic in existing Swift and Kotlin code to isolate and fix bugs." },
+        },
+        {
+          label: { vi: "Tự học React Native", en: "Learning React Native" },
+          text: { vi: "Nhận mảng React Native khi chưa có nền tảng, tự học và tham gia dự án thật sau một tuần.", en: "Took on React Native with no prior background and joined the live project after one week of self-study." },
+        },
       ],
     },
     {
       role: "Mobile Developer",
       company: { vi: "Công ty TNHH MINU Việt Nam", en: "MINU Vietnam Co., Ltd." },
-      period: { vi: "02/2025 đến 07/2025", en: "02/2025 to 07/2025" },
+      start: "2025-02",
+      summary: { vi: "Phát hành 3 ứng dụng lên App Store: Melofi - AI Song Generator, AI Greeting Card và AI Baby Generator.", en: "Released 3 apps on the App Store: Melofi - AI Song Generator, AI Greeting Card and AI Baby Generator." },
       points: [
-        { vi: "Phát hành 3 ứng dụng lên App Store: Melofi - AI Song Generator, AI Greeting Card và AI Baby Generator.", en: "Released 3 apps on the App Store: Melofi - AI Song Generator, AI Greeting Card and AI Baby Generator." },
-        { vi: "Triển khai toàn bộ luồng kiếm tiền: gói đăng ký và mua một lần qua RevenueCat và native IAP, kết hợp quảng cáo AdMob.", en: "Built the full monetization flow: subscriptions and one-time purchases with RevenueCat and native IAP, plus AdMob ads." },
-        { vi: "Tích hợp AppsFlyer và Facebook SDK để đo chiến dịch marketing và hành vi người dùng.", en: "Integrated AppsFlyer and the Facebook SDK to measure campaigns and user behavior." },
+        {
+          label: { vi: "Gói trả phí", en: "Paid plans" },
+          text: { vi: "Triển khai trọn luồng gói đăng ký và mua một lần qua RevenueCat và native IAP.", en: "Built the full subscription and one-time purchase flow with RevenueCat and native IAP." },
+        },
+        {
+          label: { vi: "Quảng cáo", en: "Ads" },
+          text: { vi: "Tích hợp Google AdMob với 3 định dạng Banner, Interstitial và Rewarded, kết hợp cùng các gói trả phí.", en: "Integrated Google AdMob with Banner, Interstitial and Rewarded formats, alongside the paid plans." },
+        },
+        {
+          label: { vi: "Đăng nhập và dữ liệu", en: "Sign-in and data" },
+          text: { vi: "Triển khai đăng nhập và dữ liệu thời gian thực trên nền tảng Firebase và Supabase.", en: "Built sign-in and realtime data on Firebase and Supabase." },
+        },
+        {
+          label: { vi: "Kết nối API", en: "API integration" },
+          text: { vi: "Xử lý lỗi khi gọi RESTful API và tự động gửi lại yêu cầu thất bại.", en: "Handled RESTful API errors and automatically retried failed requests." },
+        },
+        {
+          label: { vi: "Thông báo và theo dõi lỗi", en: "Notifications and error tracking" },
+          text: { vi: "Triển khai thông báo đẩy và theo dõi lỗi ở môi trường Production.", en: "Set up push notifications and error tracking in production." },
+        },
+        {
+          label: { vi: "Đo lường", en: "Measurement" },
+          text: { vi: "Tích hợp AppsFlyer và Facebook SDK để đo chiến dịch marketing và theo dõi hành vi người dùng.", en: "Integrated AppsFlyer and the Facebook SDK to measure marketing campaigns and track user behavior." },
+        },
       ],
     },
     {
       role: "Mobile Developer",
       company: { vi: "Công ty Cổ phần Tập đoàn Công nghệ OMMANI", en: "OMMANI Technology Group JSC" },
-      period: { vi: "06/2024 đến 01/2025", en: "06/2024 to 01/2025" },
+      start: "2024-06",
+      summary: { vi: "Phát triển và phát hành 3 sản phẩm quản lý doanh nghiệp lên App Store và Google Play: XWeb Quản lý, ISS 365 và Ommani CRM.", en: "Developed and released 3 business management products on the App Store and Google Play: XWeb Quản lý, ISS 365 and Ommani CRM." },
       points: [
-        { vi: "Phát triển và phát hành 3 sản phẩm quản lý doanh nghiệp lên App Store và Google Play: XWeb Quản lý, ISS 365 và Ommani CRM.", en: "Developed and released 3 business management products on the App Store and Google Play: XWeb Quản lý, ISS 365 and Ommani CRM." },
-        { vi: "Tổ chức mã nguồn cả 3 sản phẩm theo monorepo và Clean Architecture, triển khai qua Dev, Staging và Production.", en: "Organized all 3 products in a monorepo with Clean Architecture, shipping through Dev, Staging and Production." },
-        { vi: "Tái cấu trúc package khi tầng dùng chung phình to: đưa UI và use case về đúng package sở hữu, core chỉ giữ phần thật sự dùng chung.", en: "Restructured packages when the shared layer grew too large: moved UI and use cases to the packages that own them and kept only truly shared code in core." },
+        {
+          label: { vi: "Tổ chức mã nguồn", en: "Code organization" },
+          text: { vi: "Tổ chức mã nguồn 3 sản phẩm theo monorepo và Clean Architecture, chia thành nhiều package.", en: "Organized the 3 products in a multi-package monorepo with Clean Architecture." },
+        },
+        {
+          label: { vi: "Tái cấu trúc package", en: "Package restructuring" },
+          text: { vi: "Phát hiện tầng dùng chung phình to khi tách module, đưa UI và use case về đúng package sở hữu để core chỉ giữ phần thật sự dùng chung.", en: "Noticed the shared layer growing too large while splitting modules, then moved UI and use cases to the packages that own them so core holds only truly shared code." },
+        },
+        {
+          label: { vi: "Môi trường triển khai", en: "Release environments" },
+          text: { vi: "Triển khai sản phẩm qua 3 môi trường Dev, Staging và Production.", en: "Shipped the products through Dev, Staging and Production environments." },
+        },
       ],
     },
   ],
 
-  // Projects, newest first. The game is featured separately in index.html.
-  // All points are collapsed under "Show details". Add url: "https://..." to link the project name.
+  // Work projects. Personal projects live in index.html.
+  // Add url: "https://..." to link the project name.
   projects: [
     {
       name: "Bữa ăn vui vẻ",
-      period: { vi: "11/2025 đến nay, nhóm 2 người", en: "11/2025 to present, team of 2" },
+      start: "2025-11",
       description: { vi: "Ứng dụng quản lý chi tiêu nhóm và công thức nấu ăn cho hộ gia đình.", en: "A household app for shared expenses and recipes." },
       points: [
-        { vi: "Làm chi tiêu theo nhóm, công thức nấu ăn và tích hợp AdMob.", en: "Built group expenses, recipes and AdMob integration." },
-        { vi: "Phối hợp với Backend hoàn thiện luồng nghiệp vụ.", en: "Worked with the backend side to complete the business flows." },
+        {
+          label: { vi: "Chi tiêu và công thức", en: "Expenses and recipes" },
+          text: { vi: "Phát triển hai tính năng chính: quản lý chi tiêu theo nhóm và quản lý công thức nấu ăn.", en: "Built the two main features: group expense tracking and recipe management." },
+        },
+        {
+          label: { vi: "Luồng nghiệp vụ", en: "Business flows" },
+          text: { vi: "Phối hợp với Backend để hoàn thiện luồng nghiệp vụ của ứng dụng.", en: "Worked with the backend side to complete the app's business flows." },
+        },
+        {
+          label: { vi: "Quảng cáo", en: "Ads" },
+          text: { vi: "Tích hợp Google AdMob vào ứng dụng.", en: "Integrated Google AdMob into the app." },
+        },
+        {
+          label: { vi: "Kiến trúc", en: "Architecture" },
+          text: { vi: "Tổ chức mã nguồn theo monorepo và Clean Architecture, quản lý trạng thái bằng Riverpod, điều hướng bằng AutoRoute.", en: "Monorepo with Clean Architecture, Riverpod for state management and AutoRoute for navigation." },
+        },
       ],
       tech: ["Flutter", "Riverpod", "AutoRoute", "Firebase", "Clean Architecture", "Monorepo"],
     },
     {
       name: { vi: "Melofi và AI Baby Generator", en: "Melofi and AI Baby Generator" },
-      period: { vi: "03/2025 đến 06/2025, nhóm 3 người", en: "03/2025 to 06/2025, team of 3" },
+      start: "2025-03",
       description: { vi: "Hai ứng dụng tạo nội dung bằng AI, đều đã phát hành trên App Store.", en: "Two AI content apps, both released on the App Store." },
       points: [
-        { vi: "Triển khai luồng tạo nhạc, ảnh, video bằng AI, trình phát nhạc và tài khoản ẩn danh theo thiết bị.", en: "Built the AI music, image and video flows, the music player and anonymous per-device accounts." },
-        { vi: "Xây dựng luồng thanh toán gói và hệ thống template cá nhân hóa.", en: "Built the paid plan flow and personalized templates." },
+        {
+          label: { vi: "Tạo nội dung bằng AI", en: "AI content creation" },
+          text: { vi: "Triển khai các luồng tạo nhạc, ảnh và video bằng AI, cùng hệ thống template cá nhân hóa.", en: "Built the AI music, image and video creation flows, along with a personalized template system." },
+        },
+        {
+          label: { vi: "Trình phát nhạc", en: "Music player" },
+          text: { vi: "Xây dựng trình phát nhạc trong ứng dụng.", en: "Built the in-app music player." },
+        },
+        {
+          label: { vi: "Tài khoản ẩn danh", en: "Anonymous accounts" },
+          text: { vi: "Quản lý tài khoản ẩn danh gắn với từng thiết bị.", en: "Managed anonymous accounts tied to each device." },
+        },
+        {
+          label: { vi: "Thanh toán gói", en: "Plan payments" },
+          text: { vi: "Xây dựng luồng mua gói trong ứng dụng bằng In-App Purchase.", en: "Built the in-app plan purchase flow with In-App Purchase." },
+        },
+        {
+          label: { vi: "Kiến trúc", en: "Architecture" },
+          text: { vi: "Áp dụng MVVM, quản lý trạng thái bằng Provider, điều hướng bằng AutoRoute.", en: "MVVM, with Provider for state management and AutoRoute for navigation." },
+        },
       ],
       tech: ["Flutter", "Provider", "AutoRoute", "Supabase", "Firebase", "MVVM"],
     },
     {
       name: "ISS 365",
-      period: { vi: "11/2024 đến 01/2025, nhóm 20 người", en: "11/2024 to 01/2025, team of 20" },
+      start: "2024-11",
       description: { vi: "Chấm công và duyệt nghỉ phép cho doanh nghiệp.", en: "Attendance and leave approval for businesses." },
       points: [
-        { vi: "Phát triển module chấm công theo định vị GPS, kiểm soát bản ghi theo IP Wi-Fi.", en: "Built GPS attendance, with records checked against the Wi-Fi IP." },
-        { vi: "Chuyển module duyệt từ CRM sang để dùng cho nghỉ phép và chấm công.", en: "Moved the approval module over from the CRM for leave and attendance." },
+        {
+          label: { vi: "Chấm công", en: "Attendance" },
+          text: { vi: "Phát triển module chấm công theo định vị GPS, kiểm soát bản ghi chấm công theo IP Wi-Fi.", en: "Built the GPS attendance module, with records checked against the Wi-Fi IP." },
+        },
+        {
+          label: { vi: "Nghỉ phép và ngày công", en: "Leave and workdays" },
+          text: { vi: "Triển khai luồng duyệt nghỉ và thống kê ngày công.", en: "Built the leave approval flow and workday statistics." },
+        },
+        {
+          label: { vi: "Tái sử dụng module duyệt", en: "Reusing the approval module" },
+          text: { vi: "Chuyển module duyệt từ Ommani CRM sang codebase ISS 365, giữ đủ luồng nghiệp vụ để dùng cho duyệt nghỉ phép và duyệt chấm công.", en: "Moved the approval module from Ommani CRM into the ISS 365 codebase with its business flow intact, for leave and attendance approval." },
+        },
+        {
+          label: { vi: "Kiến trúc", en: "Architecture" },
+          text: { vi: "Phát triển theo Clean Architecture trong monorepo, quản lý trạng thái bằng Riverpod, điều hướng bằng AutoRoute.", en: "Clean Architecture in a monorepo, with Riverpod for state management and AutoRoute for navigation." },
+        },
       ],
       tech: ["Flutter", "Riverpod", "AWS", "Firebase", "Clean Architecture"],
     },
     {
       name: "Ommani CRM",
-      period: { vi: "08/2024 đến 01/2025, nhóm 15 người", en: "08/2024 to 01/2025, team of 15" },
+      start: "2024-08",
       description: { vi: "Ứng dụng quản lý quan hệ khách hàng.", en: "A customer relationship management app." },
       points: [
-        { vi: "Phát triển các module Tổng quan, Sản phẩm, Cơ hội và Kho dữ liệu.", en: "Built the Overview, Products, Opportunities and Data Storage modules." },
+        {
+          label: { vi: "Module nghiệp vụ", en: "Business modules" },
+          text: { vi: "Phát triển 4 module: Tổng quan, Sản phẩm, Cơ hội và Kho dữ liệu.", en: "Built 4 modules: Overview, Products, Opportunities and Data Storage." },
+        },
+        {
+          label: { vi: "Kiến trúc", en: "Architecture" },
+          text: { vi: "Phát triển theo Clean Architecture trong monorepo, quản lý trạng thái bằng Riverpod, điều hướng bằng AutoRoute.", en: "Clean Architecture in a monorepo, with Riverpod for state management and AutoRoute for navigation." },
+        },
       ],
       tech: ["Flutter", "Riverpod", "AWS", "Firebase", "Clean Architecture"],
     },
     {
       name: "XWeb Quản lý",
-      period: { vi: "06/2024 đến 08/2024, nhóm 15 người", en: "06/2024 to 08/2024, team of 15" },
+      start: "2024-06",
       description: { vi: "Quản lý tồn kho, đơn hàng, hóa đơn và doanh số trên di động.", en: "Inventory, orders, invoices and sales on mobile." },
       points: [
-        { vi: "Phát triển các module Đăng nhập, Thống kê và Quản lý tồn kho.", en: "Built the Login, Statistics and Inventory modules." },
-        { vi: "Xây dựng Hóa đơn mua và Hoàn trả hàng, xử lý ảnh hưởng tới tồn kho và báo cáo doanh thu.", en: "Built purchase invoices and returns, including their effect on stock and revenue reports." },
+        {
+          label: { vi: "Module quản lý", en: "Management modules" },
+          text: { vi: "Phát triển các module Đăng nhập, Thống kê và Quản lý tồn kho.", en: "Built the Login, Statistics and Inventory modules." },
+        },
+        {
+          label: { vi: "Hóa đơn mua và hoàn trả", en: "Purchase invoices and returns" },
+          text: { vi: "Phối hợp với module tính tiền bên Web để xây dựng Hóa đơn mua và Hoàn trả hàng, xử lý ảnh hưởng của hàng hoàn trả tới tồn kho và báo cáo doanh thu.", en: "Built purchase invoices and returns alongside the web checkout module, handling how returns affect stock and revenue reports." },
+        },
+        {
+          label: { vi: "Phối hợp liên team", en: "Cross-team work" },
+          text: { vi: "Làm việc trực tiếp với team Backend và Web để chốt luồng nghiệp vụ.", en: "Worked directly with the backend and web teams to settle the business flows." },
+        },
+        {
+          label: { vi: "Môi trường triển khai", en: "Release environments" },
+          text: { vi: "Triển khai qua 3 môi trường Dev, Staging và Production.", en: "Shipped through Dev, Staging and Production environments." },
+        },
       ],
       tech: ["Flutter", "Riverpod", "AWS", "Firebase", "MVC"],
     },
@@ -117,7 +230,7 @@ window.CONTENT = {
     {
       degree: { vi: "Kỹ sư Công nghệ thông tin, tốt nghiệp loại Xuất sắc", en: "Engineer in Information Technology, graduated with an Excellent rating" },
       school: { vi: "Đại học Kinh tế - Kỹ thuật Công nghiệp", en: "University of Economics - Technology for Industries" },
-      period: { vi: "10/2020 đến 08/2024", en: "10/2020 to 08/2024" },
+      period: "2020-2024",
     },
   ],
 
@@ -134,6 +247,8 @@ window.CONTENT = {
     },
   ],
 
-  // Left empty on purpose: anything set here is shown publicly.
-  email: "",
+  // Ways to get in touch. Everything here is shown publicly.
+  contact: [
+    { label: "GitHub", text: "HoangDevFlutter", url: "https://github.com/HoangDevFlutter" },
+  ],
 };
