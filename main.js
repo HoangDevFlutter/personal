@@ -1,178 +1,199 @@
 (function () {
-  var root = document.documentElement;
-  var content = window.CONTENT || {};
+  const LANGUAGES = ["vi", "en"];
+  // A thin line just above the middle of the viewport decides which section is current.
+  const CURRENT_SECTION_MARGIN = "-45% 0px -54% 0px";
+  const VIDEO_VISIBLE_RATIO = 0.35;
 
-  function el(tag, className, children) {
-    var node = document.createElement(tag);
-    if (className) node.className = className;
-    (children || []).forEach(function (child) {
-      if (child) node.append(child);
+  const root = document.documentElement;
+  const content = window.CONTENT;
+
+  function createElement(tag, className, children = []) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    children.forEach((child) => {
+      if (child) element.append(child);
     });
-    return node;
+    return element;
   }
 
-  // "abc" giữ nguyên; { vi, en } thành hai span, CSS chỉ hiện ngôn ngữ đang chọn.
-  function text(value) {
-    if (!value) return null;
-    if (typeof value === "string") return document.createTextNode(value);
-    var fragment = document.createDocumentFragment();
-    ["vi", "en"].forEach(function (lang) {
-      var span = el("span");
-      span.lang = lang;
-      span.textContent = value[lang] || value.vi || value.en || "";
+  // A plain string is shown as is. A { vi, en } pair becomes two spans, and CSS shows the selected language.
+  function createText(source) {
+    if (!source) return null;
+    if (typeof source === "string") return document.createTextNode(source);
+    const fragment = document.createDocumentFragment();
+    LANGUAGES.forEach((language) => {
+      const span = createElement("span");
+      span.lang = language;
+      span.textContent = source[language] || source.vi || source.en || "";
       fragment.append(span);
     });
     return fragment;
   }
 
-  function link(href, child) {
-    var a = el("a", "", [child]);
-    a.href = href;
-    return a;
+  function createLink(href, child) {
+    const anchor = createElement("a", "", [child]);
+    anchor.href = href;
+    return anchor;
   }
 
-  function fill(name, build) {
-    var target = document.querySelector('[data-fill="' + name + '"]');
-    (content[name] || []).forEach(function (item, index) {
-      target.append(build(item, index));
-    });
+  function createChips(labels) {
+    if (!labels || !labels.length) return null;
+    return createElement("ul", "chips", labels.map((label) => createElement("li", "", [createText(label)])));
   }
 
-  function chips(items) {
-    return items && items.length && el("ul", "chips", items.map(function (item) {
-      return el("li", "", [text(item)]);
-    }));
-  }
-
-  function details(points, open) {
+  function createDetails(points, isOpen = false) {
     if (!points || !points.length) return null;
-    var node = el("details", "", [
-      el("summary", "", [
-        el("span", "when-closed", [text({ vi: "Xem chi tiết", en: "Show details" })]),
-        el("span", "when-open", [text({ vi: "Thu gọn", en: "Hide details" })]),
+    const details = createElement("details", "", [
+      createElement("summary", "", [
+        createElement("span", "when-closed", [createText({ vi: "Xem chi tiết", en: "Show details" })]),
+        createElement("span", "when-open", [createText({ vi: "Thu gọn", en: "Hide details" })]),
       ]),
-      el("ul", "", points.map(function (point) {
-        return el("li", "", [text(point)]);
-      })),
+      createElement("ul", "", points.map((point) => createElement("li", "", [createText(point)]))),
     ]);
-    node.open = !!open;
-    return node;
+    details.open = isOpen;
+    return details;
   }
 
-  // Một hàng: thời gian hoặc nhãn bên trái, nội dung bên phải.
-  function row(label, children) {
-    return el("article", "row", [el("p", "when", [text(label)]), el("div", "", children)]);
-  }
-
-  fill("about", function (paragraph) {
-    return el("p", "", [text(paragraph)]);
-  });
-
-  fill("experience", function (job, index) {
-    var points = job.points || [];
-    return row(job.period, [
-      el("h3", "", [text(job.role)]),
-      el("p", "place", [text(job.company)]),
-      points.length && el("p", "", [text(points[0])]),
-      details(points.slice(1), index === 0),
+  // A period or group name on the left, content on the right.
+  function createRow(label, children) {
+    return createElement("article", "row", [
+      createElement("p", "row-label", [createText(label)]),
+      createElement("div", "", children),
     ]);
-  });
+  }
 
-  fill("projects", function (project) {
-    var name = text(project.name);
-    return row(project.period, [
-      el("h3", "", [project.url ? link(project.url, name) : name]),
-      project.description && el("p", "", [text(project.description)]),
-      chips(project.tech),
-      details(project.points),
+  function createTitledRow(label, title, subtitle) {
+    return createRow(label, [
+      createElement("h3", "", [createText(title)]),
+      createElement("p", "row-subtitle", [createText(subtitle)]),
     ]);
-  });
-
-  fill("skills", function (group) {
-    return row(group.name, [chips(group.items)]);
-  });
-
-  fill("education", function (item) {
-    return row(item.period, [el("h3", "", [text(item.degree)]), el("p", "place", [text(item.school)])]);
-  });
-
-  fill("awards", function (award) {
-    return row(award.period, [el("h3", "", [text(award.title)]), el("p", "place", [text(award.note)])]);
-  });
-
-  if (content.email) {
-    var email = document.getElementById("email");
-    email.append(link("mailto:" + content.email, text(content.email)));
-    email.hidden = false;
   }
 
-  // Menu đánh dấu mục đang xem.
-  var links = {};
-  document.querySelectorAll("#nav a").forEach(function (item) {
-    links[item.hash.slice(1)] = item;
-  });
-  var spy = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      var item = links[entry.target.id];
-      if (!item) return;
-      if (entry.isIntersecting) item.setAttribute("aria-current", "true");
-      else item.removeAttribute("aria-current");
-    });
-  }, { rootMargin: "-45% 0px -54% 0px" });
-  document.querySelectorAll("main > section").forEach(function (section) {
-    spy.observe(section);
-  });
-
-  // Video trận đấu chỉ chạy khi đang ở trong màn hình, và luôn có nút dừng.
-  var video = document.getElementById("battle");
-  var toggle = document.getElementById("battle-toggle");
-  var stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function play() {
-    var started = video.play();
-    if (started) started.catch(function () {});
+  function createJobRow(job, index) {
+    const [summary, ...morePoints] = job.points || [];
+    const row = createTitledRow(job.period, job.role, job.company);
+    const isNewestJob = index === 0;
+    [summary && createElement("p", "", [createText(summary)]), createDetails(morePoints, isNewestJob)]
+      .filter(Boolean)
+      .forEach((child) => row.lastElementChild.append(child));
+    return row;
   }
 
-  ["play", "pause"].forEach(function (event) {
-    video.addEventListener(event, function () {
-      toggle.classList.toggle("playing", !video.paused);
-    });
-  });
-  toggle.hidden = false;
-  toggle.addEventListener("click", function () {
-    stopped = !video.paused;
-    if (stopped) video.pause(); else play();
-  });
-  new IntersectionObserver(function (entries) {
-    if (!entries[entries.length - 1].isIntersecting) video.pause();
-    else if (!stopped) play();
-  }, { threshold: 0.35 }).observe(video);
-
-  // Ngôn ngữ và giao diện
-  function remember(key, value) {
-    try { localStorage.setItem(key, value); } catch (e) {}
+  function createProjectRow(project) {
+    const name = createText(project.name);
+    return createRow(project.period, [
+      createElement("h3", "", [project.url ? createLink(project.url, name) : name]),
+      project.description && createElement("p", "", [createText(project.description)]),
+      createChips(project.tech),
+      createDetails(project.points),
+    ]);
   }
 
-  var buttons = document.querySelectorAll("[data-set-lang]");
-  function setLang(lang) {
-    root.lang = lang;
-    buttons.forEach(function (button) {
-      button.setAttribute("aria-pressed", String(button.dataset.setLang === lang));
+  function renderSection(name, createEntry) {
+    const container = document.querySelector(`[data-fill="${name}"]`);
+    (content[name] || []).forEach((entry, index) => container.append(createEntry(entry, index)));
+  }
+
+  function renderContent() {
+    renderSection("about", (paragraph) => createElement("p", "", [createText(paragraph)]));
+    renderSection("experience", createJobRow);
+    renderSection("projects", createProjectRow);
+    renderSection("skills", (group) => createRow(group.name, [createChips(group.items)]));
+    renderSection("education", (study) => createTitledRow(study.period, study.degree, study.school));
+    renderSection("awards", (award) => createTitledRow(award.period, award.title, award.note));
+
+    if (content.email) {
+      const emailLine = document.getElementById("email");
+      emailLine.append(createLink(`mailto:${content.email}`, createText(content.email)));
+      emailLine.hidden = false;
+    }
+  }
+
+  function highlightCurrentSection() {
+    const linksBySection = new Map();
+    document.querySelectorAll("#nav a").forEach((link) => linksBySection.set(link.hash.slice(1), link));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const link = linksBySection.get(entry.target.id);
+        if (!link) return;
+        if (entry.isIntersecting) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    }, { rootMargin: CURRENT_SECTION_MARGIN });
+    document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
+  }
+
+  // The battle video plays only while on screen and always offers a pause button.
+  function setUpBattleVideo() {
+    const video = document.getElementById("battle");
+    const toggleButton = document.getElementById("battle-toggle");
+    let isStoppedByUser = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function playVideo() {
+      video.play().catch((error) => {
+        // Scrolling away before playback starts aborts the request, which is expected.
+        if (error.name !== "AbortError") console.warn("The battle video could not start.", error);
+      });
+    }
+
+    ["play", "pause"].forEach((eventName) => {
+      video.addEventListener(eventName, () => toggleButton.classList.toggle("playing", !video.paused));
+    });
+    toggleButton.hidden = false;
+    toggleButton.addEventListener("click", () => {
+      isStoppedByUser = !video.paused;
+      if (isStoppedByUser) video.pause();
+      else playVideo();
+    });
+
+    new IntersectionObserver((entries) => {
+      const isVisible = entries[entries.length - 1].isIntersecting;
+      if (!isVisible) video.pause();
+      else if (!isStoppedByUser) playVideo();
+    }, { threshold: VIDEO_VISIBLE_RATIO }).observe(video);
+  }
+
+  function savePreference(key, preference) {
+    try {
+      localStorage.setItem(key, preference);
+    } catch (error) {
+      console.warn(`The "${key}" preference could not be saved.`, error);
+    }
+  }
+
+  function setUpLanguageSwitch() {
+    const languageButtons = document.querySelectorAll("[data-set-lang]");
+
+    function applyLanguage(language) {
+      root.lang = language;
+      languageButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.setLang === language));
+      });
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        applyLanguage(button.dataset.setLang);
+        savePreference("lang", root.lang);
+      });
+    });
+    applyLanguage(root.lang);
+  }
+
+  function setUpThemeToggle() {
+    document.getElementById("theme").addEventListener("click", () => {
+      const isDark = root.dataset.theme
+        ? root.dataset.theme === "dark"
+        : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = isDark ? "light" : "dark";
+      savePreference("theme", root.dataset.theme);
     });
   }
-  buttons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      setLang(button.dataset.setLang);
-      remember("lang", root.lang);
-    });
-  });
-  setLang(root.lang);
 
-  document.getElementById("theme").addEventListener("click", function () {
-    var dark = root.dataset.theme
-      ? root.dataset.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
-    remember("theme", root.dataset.theme);
-  });
+  renderContent();
+  highlightCurrentSection();
+  setUpBattleVideo();
+  setUpLanguageSwitch();
+  setUpThemeToggle();
 })();

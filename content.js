@@ -1,7 +1,7 @@
-// Nội dung CV. Mục nào để trống thì không hiện lên trang.
-// Chữ cần hai ngôn ngữ viết dạng { vi: "...", en: "..." }, còn lại viết "..." là đủ.
+// CV content rendered by main.js. Leave education, awards or email empty to hide them.
+// Use { vi: "...", en: "..." } for translated text and a plain string for text shared by both languages.
 window.CONTENT = {
-  // Giới thiệu bản thân, hiện chữ lớn đầu mục. Các ô minh họa bên dưới nằm trong index.html.
+  // Large opening statement. The illustrated tiles below it live in index.html.
   about: [
     {
       vi: "Mình phát triển ứng dụng Flutter, tập trung vào hệ thống quản lý bán hàng và vận hành doanh nghiệp: tồn kho, đơn hàng, hóa đơn, hoàn trả và CRM.",
@@ -9,7 +9,7 @@ window.CONTENT = {
     },
   ],
 
-  // Kỹ năng theo nhóm.
+  // Skills by group.
   skills: [
     { name: { vi: "Nền tảng", en: "Platforms" }, items: ["Flutter", "Dart", "React Native"] },
     { name: { vi: "Quản lý trạng thái", en: "State management" }, items: ["Riverpod", "Provider"] },
@@ -24,8 +24,8 @@ window.CONTENT = {
     { name: { vi: "Ngoại ngữ", en: "Languages" }, items: [{ vi: "Tiếng Anh đọc hiểu", en: "English (reading)" }] },
   ],
 
-  // Mỗi công việc, mới nhất đặt trước.
-  // Dòng đầu của points luôn hiện, các dòng sau nằm trong "Xem chi tiết".
+  // Jobs, newest first.
+  // The first point is always visible; the rest are collapsed under "Show details".
   experience: [
     {
       role: "Mobile Developer",
@@ -59,8 +59,8 @@ window.CONTENT = {
     },
   ],
 
-  // Dự án, mới nhất đặt trước. Game được giới thiệu riêng trong index.html.
-  // points nằm trong "Xem chi tiết". Có thể thêm url: "https://..." (ví dụ link App Store).
+  // Projects, newest first. The game is featured separately in index.html.
+  // All points are collapsed under "Show details". Add url: "https://..." to link the project name.
   projects: [
     {
       name: "Bữa ăn vui vẻ",
@@ -134,6 +134,6 @@ window.CONTENT = {
     },
   ],
 
-  // Điền email nếu muốn hiện công khai trên trang.
+  // Left empty on purpose: anything set here is shown publicly.
   email: "",
 };

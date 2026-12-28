@@ -9,16 +9,23 @@
   <meta property="og:title" content="Nguyễn Đình Hoàng, Mobile Developer">
   <meta property="og:description" content="Nguyễn Đình Hoàng, Mobile Developer với hơn 2 năm kinh nghiệm phát triển ứng dụng Flutter.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bvp-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/be-vietnam-pro-500.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script>
-    // Chọn ngôn ngữ và giao diện trước khi trang hiện ra để không bị nháy.
+    // Apply the saved language and theme before first paint to avoid a flash.
     (function () {
-      var root = document.documentElement, lang = null, theme = null;
-      try { lang = localStorage.getItem("lang"); theme = localStorage.getItem("theme"); } catch (e) {}
-      var browser = (navigator.language || "vi").toLowerCase().indexOf("vi") === 0 ? "vi" : "en";
-      root.lang = lang === "vi" || lang === "en" ? lang : browser;
-      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      const root = document.documentElement;
+      let savedLanguage = null;
+      let savedTheme = null;
+      try {
+        savedLanguage = localStorage.getItem("lang");
+        savedTheme = localStorage.getItem("theme");
+      } catch (error) {
+        console.warn("Saved preferences are unavailable; using browser defaults.", error);
+      }
+      const browserLanguage = (navigator.language || "vi").toLowerCase().startsWith("vi") ? "vi" : "en";
+      root.lang = savedLanguage === "vi" || savedLanguage === "en" ? savedLanguage : browserLanguage;
+      if (savedTheme === "light" || savedTheme === "dark") root.dataset.theme = savedTheme;
     })();
   </script>
 </head>
@@ -52,7 +59,7 @@
       </a>
       <h1>
         <span class="hello"><span lang="vi">Xin chào, mình là</span><span lang="en">Hello, I'm</span></span>
-        <span class="who">Nguyễn Đình Hoàng</span>
+        <span class="full-name">Nguyễn Đình Hoàng</span>
       </h1>
       <p>
         <span lang="vi">Mobile Developer, hơn 2 năm phát triển ứng&nbsp;dụng&nbsp;Flutter.</span>

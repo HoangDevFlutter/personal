@@ -1,8 +1,8 @@
-@font-face { font-family: "Be Vietnam Pro"; font-weight: 500; font-display: swap; src: url("assets/fonts/bvp-500.woff2") format("woff2"); }
-@font-face { font-family: "Be Vietnam Pro"; font-weight: 700; font-display: swap; src: url("assets/fonts/bvp-700.woff2") format("woff2"); }
-@font-face { font-family: "Be Vietnam Pro"; font-weight: 800; font-display: swap; src: url("assets/fonts/bvp-800.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 500; font-display: swap; src: url("assets/fonts/be-vietnam-pro-500.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 700; font-display: swap; src: url("assets/fonts/be-vietnam-pro-700.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 800; font-display: swap; src: url("assets/fonts/be-vietnam-pro-800.woff2") format("woff2"); }
 
-/* Mỗi màu gồm hai giá trị: giao diện sáng, giao diện tối */
+/* Each color holds two values: light theme, then dark theme */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#f6f5f0, #050608);
@@ -24,7 +24,7 @@ ul { list-style: none; }
 i { font-style: normal; }
 [hidden] { display: none !important; }
 
-/* Chỉ hiện chữ của ngôn ngữ đang chọn */
+/* Show only the text of the selected language */
 html[lang="vi"] body [lang="en"],
 html[lang="en"] body [lang="vi"] { display: none; }
 
@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skip { position: absolute; z-index: 3; left: var(--gutter); top: -4rem; padding: 0.5rem 0.75rem; background: var(--bg); }
 .skip:focus { top: 0.75rem; }
 
-/* Thanh trên cùng */
+/* Top bar */
 .bar {
   position: sticky;
   top: 0;
@@ -59,10 +59,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   pointer-events: none;
 }
 .bar > * { pointer-events: auto; }
-/* Che dần nội dung cuộn phía dưới thanh */
+/* Fade out content that scrolls behind the bar */
 .bar::before { content: ""; position: absolute; inset: 0 0 -1rem; z-index: -1; background: linear-gradient(var(--bg) 45%, transparent); pointer-events: none; }
 .brand { justify-self: start; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
-/* Dấu huyền trong tên Hoàng */
+/* The grave accent from the name "Hoàng" */
 .mark { width: 1.5rem; height: 1.125rem; background: var(--accent); clip-path: polygon(0 0, 60% 0, 100% 100%, 45% 100%); }
 
 .pill, .theme {
@@ -96,7 +96,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .theme i { width: 1.125rem; height: 1.125rem; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); transition: transform 0.5s var(--ease); }
 .theme:hover i { transform: rotate(180deg); }
 
-/* Màn hình đầu: đường chân trời lúc rạng sáng */
+/* Hero: a horizon at dawn */
 .hero {
   position: relative;
   isolation: isolate;
@@ -163,9 +163,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .notice:hover { color: var(--ink); }
 .notice b { padding: 0.125rem 0.625rem; border-radius: 99px; background: light-dark(#2456d6, #86a8ff); color: light-dark(#fff, #0b0d12); font-weight: 700; }
 h1 { font-weight: 500; line-height: 1.2; letter-spacing: -0.04em; text-wrap: balance; }
-h1 .hello, h1 .who { display: block; }
+h1 .hello, h1 .full-name { display: block; }
 .hello { color: var(--muted); font-size: clamp(1.75rem, 4.4vw, 3.5rem); }
-.who { padding-bottom: 0.08em; font-size: clamp(2.5rem, 7.6vw, 6rem); font-weight: 700; }
+.full-name { padding-bottom: 0.08em; font-size: clamp(2.5rem, 7.6vw, 6rem); font-weight: 700; }
 .hero > p { max-width: 34rem; margin-top: 1.25rem; color: var(--muted); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
@@ -190,7 +190,7 @@ h1 .hello, h1 .who { display: block; }
 .button i { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--bg); color: var(--ink); transition: transform 0.3s var(--ease); }
 .button:hover i { transform: translateX(2px); }
 
-/* Giới thiệu */
+/* About */
 section.wrap { padding-block: clamp(3.5rem, 7vw, 6rem); }
 h2 { margin-bottom: clamp(1.75rem, 4vw, 3rem); font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; }
 h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.015em; }
@@ -210,7 +210,7 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.
 .bento article > :first-child { flex: 1; min-height: 11rem; margin-bottom: 1.5rem; }
 .bento p { margin-top: 0.375rem; color: var(--muted); max-width: 52ch; }
 
-/* Ba ứng dụng dùng chung một core */
+/* Three apps sharing one core package */
 .repo { display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 3rem 1rem; position: relative; }
 .repo > * { position: relative; display: grid; place-items: center; min-height: 3.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-weight: 700; }
 .repo span::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1px; height: 3rem; background: linear-gradient(var(--line), var(--accent)); }
@@ -236,13 +236,13 @@ h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.
 .week i:nth-child(2) { --day: 1; } .week i:nth-child(3) { --day: 2; } .week i:nth-child(4) { --day: 3; }
 .week i:nth-child(5) { --day: 4; } .week i:nth-child(6) { --day: 5; } .week i:nth-child(7) { --day: 6; background: var(--accent); }
 
-/* Hàng có cột thời gian */
+/* Rows with a label column */
 .row { display: grid; grid-template-columns: 12rem 1fr; gap: 0.5rem 2.5rem; }
 .row + .row, [data-fill] + [data-fill] > .row:first-child { margin-top: 3rem; }
 .row > div { max-width: 42rem; }
-.when { text-wrap: balance; padding-top: 0.15rem; color: var(--muted); font-size: 0.9375rem; }
-.place { color: var(--muted); }
-.row p + p, .row h3 + p:not(.place) { margin-top: 0.5rem; }
+.row-label { text-wrap: balance; padding-top: 0.15rem; color: var(--muted); font-size: 0.9375rem; }
+.row-subtitle { color: var(--muted); }
+.row p + p, .row h3 + p:not(.row-subtitle) { margin-top: 0.5rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 .row p + .chips { margin-top: 0.875rem; }
 .chips li { padding: 0.1875rem 0.6875rem; background: var(--card); }
@@ -260,7 +260,7 @@ details ul, .pitch ul { padding-left: 1.125rem; list-style: disc; }
 details li + li, .pitch li + li { margin-top: 0.5rem; }
 details li::marker, .pitch li::marker { color: var(--accent); }
 
-/* Dự án nổi bật */
+/* Featured project */
 .feature { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); margin-bottom: clamp(3.5rem, 7vw, 5.5rem); }
 .stage { position: relative; isolation: isolate; height: clamp(24rem, 46vw, 35rem); border-radius: var(--radius); overflow: hidden; background: #0f111d; }
 .stage .backdrop { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
@@ -273,7 +273,7 @@ details li::marker, .pitch li::marker { color: var(--accent); }
 .pitch > p { margin: 0.75rem 0 1.25rem; font-size: 1.125rem; }
 .pitch ul { color: var(--muted); }
 
-/* Cuối trang */
+/* Footer */
 footer { overflow: hidden; border-top: 1px solid var(--line); }
 .closing { padding-top: clamp(3rem, 6vw, 5rem); }
 .closing p { color: var(--muted); }
@@ -300,7 +300,7 @@ footer { overflow: hidden; border-top: 1px solid var(--line); }
   .stage { height: min(130vw, 36rem); }
 }
 
-/* Màn hình hẹp: menu xuống dưới, vừa tầm ngón cái */
+/* Narrow screens: the menu moves to the bottom, within thumb reach */
 @media (max-width: 820px) {
   .bar { grid-template-columns: 1fr auto; }
   #nav { position: fixed; left: 50%; bottom: calc(0.875rem + env(safe-area-inset-bottom)); transform: translateX(-50%); }
