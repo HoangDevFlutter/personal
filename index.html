@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hoàng, lập trình viên Flutter</title>
-  <meta name="description" content="Trang cá nhân của Hoàng, lập trình viên Flutter.">
+  <meta name="description" content="Trang cá nhân của Hoàng, lập trình viên Flutter và người làm game Tro Tàn Hắc Thạch.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hoàng, lập trình viên Flutter">
-  <meta property="og:description" content="Trang cá nhân của Hoàng, lập trình viên Flutter.">
+  <meta property="og:description" content="Trang cá nhân của Hoàng, lập trình viên Flutter và người làm game Tro Tàn Hắc Thạch.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1217">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bvp-800.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script>
     // Chọn ngôn ngữ trước khi trang hiện ra để chữ không bị nháy.
@@ -27,7 +28,10 @@
   <a class="skip" href="#main"><span lang="vi">Tới nội dung chính</span><span lang="en">Skip to content</span></a>
 
   <header class="bar">
-    <nav id="nav" aria-label="Menu"></nav>
+    <nav id="nav" aria-label="Menu">
+      <a href="#game">Game</a>
+      <a href="#films"><span lang="vi">Phim</span><span lang="en">Films</span></a>
+    </nav>
     <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
       <button type="button" data-set-lang="vi" aria-label="Tiếng Việt">VI</button>
       <button type="button" data-set-lang="en" aria-label="English">EN</button>
@@ -43,18 +47,105 @@
       </h1>
       <div class="intro">
         <p>
-          <span lang="vi">Lập trình viên Flutter. Mình làm ứng dụng di động cho iOS và Android.</span>
-          <span lang="en">Flutter developer. I build mobile apps for iOS and Android.</span>
+          <span lang="vi">Lập trình viên Flutter, làm ứng dụng di&nbsp;động và&nbsp;game.</span>
+          <span lang="en">Flutter developer making mobile apps and games.</span>
         </p>
-        <a class="button" href="https://github.com/HoangDevFlutter">
-          <span lang="vi">Xem GitHub</span><span lang="en">View GitHub</span>
-        </a>
+        <div class="actions">
+          <a class="button" href="#game"><span lang="vi">Xem game</span><span lang="en">See the game</span></a>
+          <a class="button quiet" href="https://github.com/HoangDevFlutter">GitHub</a>
+        </div>
       </div>
+      <div class="cast">
+        <img src="assets/game/mio.webp" width="257" height="594" alt="Mio" style="--i:3;--h:91%">
+        <img src="assets/game/kael.webp" width="275" height="643" alt="Kael" style="--i:1;--h:97%">
+        <img src="assets/game/rina.webp" width="323" height="645" alt="Rina" style="--i:0;--h:100%">
+        <img src="assets/game/bram.webp" width="334" height="645" alt="Bram" style="--i:2;--h:99%">
+        <img src="assets/game/sera.webp" width="322" height="633" alt="Sera" style="--i:4;--h:93%">
+      </div>
+    </section>
+
+    <section id="game" class="game">
+      <div class="panel">
+        <img class="backdrop" src="assets/game/gate.webp" width="1812" height="916" alt="" loading="lazy">
+        <div class="pitch">
+          <h2><span lang="vi">Tro Tàn Hắc Thạch</span><span lang="en">Ashes of Blackstone</span></h2>
+          <p>
+            <span lang="vi">Game thủ thành ghép tướng, chơi màn hình dọc. Triệu hồi anh hùng, ghép tướng giống nhau và giữ cổng thành trước từng đợt thú dữ.</span>
+            <span lang="en">A portrait defense game about merging heroes. Summon them, merge matching ones and hold the gate against waves of beasts.</span>
+          </p>
+          <p>
+            <span lang="vi">Chơi miễn phí trên trình duyệt, không cần cài đặt.</span>
+            <span lang="en">Free in the browser, nothing to install. The game is in Vietnamese.</span>
+          </p>
+          <div class="actions">
+            <a class="button" href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/choi/"><span lang="vi">Chơi ngay</span><span lang="en">Play now</span></a>
+            <a class="button glass" href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/"><span lang="vi">Trang game</span><span lang="en">Game site</span></a>
+          </div>
+        </div>
+        <div class="battle">
+          <video id="battle" src="assets/game/battle.mp4" poster="assets/game/battle.webp" width="720" height="1400" muted loop playsinline preload="none"></video>
+          <button type="button" id="battle-toggle" hidden>
+            <span class="when-paused"><span lang="vi">Phát video</span><span lang="en">Play video</span></span>
+            <span class="when-playing"><span lang="vi">Dừng video</span><span lang="en">Pause video</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span lang="vi">Năm nơi quanh thành Hắc Thạch</span><span lang="en">Five places around Blackstone</span></h2>
+      <div class="places">
+        <figure class="town"><div><img src="assets/game/town.webp" width="1000" height="1790" alt="" loading="lazy"></div>
+          <figcaption><span lang="vi">Thị Trấn</span><span lang="en">The Town</span></figcaption></figure>
+        <figure class="lava"><div><img src="assets/game/lava.webp" width="1200" height="651" alt="" loading="lazy"></div>
+          <figcaption><span lang="vi">Sân dung nham của boss hệ Hỏa</span><span lang="en">Lava arena of the fire boss</span></figcaption></figure>
+        <figure class="ice"><div><img src="assets/game/ice.webp" width="1000" height="490" alt="" loading="lazy"></div>
+          <figcaption><span lang="vi">Thác băng của boss hệ Thủy</span><span lang="en">Frozen falls of the water boss</span></figcaption></figure>
+        <figure class="abyss"><div><img src="assets/game/abyss.webp" width="1000" height="1711" alt="" loading="lazy"></div>
+          <figcaption><span lang="vi">Vực Tối dưới trăng đỏ</span><span lang="en">The Abyss under a red moon</span></figcaption></figure>
+        <figure class="night"><div><img src="assets/game/night-market.webp" width="1200" height="608" alt="" loading="lazy"></div>
+          <figcaption><span lang="vi">Chợ Đêm giữa rừng</span><span lang="en">The Night Market in the woods</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span lang="vi">Từ đống tro đến thánh thành</span><span lang="en">From a pile of ashes to a golden keep</span></h2>
+      <p class="lead">
+        <span lang="vi">Chính Điện thay đổi qua sáu cấp khi người chơi nâng cấp.</span>
+        <span lang="en">The keep changes through six levels as players upgrade it.</span>
+      </p>
+      <div class="keeps" aria-hidden="true">
+        <img src="assets/game/keep-1.webp" width="283" height="310" alt="" loading="lazy">
+        <img src="assets/game/keep-2.webp" width="317" height="297" alt="" loading="lazy">
+        <img src="assets/game/keep-3.webp" width="369" height="388" alt="" loading="lazy">
+        <img src="assets/game/keep-4.webp" width="372" height="419" alt="" loading="lazy">
+        <img src="assets/game/keep-5.webp" width="379" height="485" alt="" loading="lazy">
+        <img src="assets/game/keep-6.webp" width="397" height="490" alt="" loading="lazy">
+      </div>
+    </section>
+
+    <section id="films" class="section">
+      <h2><span lang="vi">12 phim ngắn về những người giữ thành</span><span lang="en">12 short films about the people at the gate</span></h2>
+      <div class="films" tabindex="0" role="group" aria-label="Phim / Films">
+        <img src="assets/game/film-01-bram.webp" width="480" height="853" alt="Mười bảy viên gạch" loading="lazy">
+        <img src="assets/game/film-02-rina.webp" width="480" height="853" alt="Hết ca rồi" loading="lazy">
+        <img src="assets/game/film-03-mio.webp" width="480" height="853" alt="Ít nhất còn một chỗ" loading="lazy">
+        <img src="assets/game/film-04-kael.webp" width="480" height="853" alt="Tấm bản đồ cháy" loading="lazy">
+        <img src="assets/game/film-05-sera.webp" width="480" height="853" alt="Đèn bên trái" loading="lazy">
+        <img src="assets/game/film-06-lulu.webp" width="480" height="853" alt="Thêm một chén" loading="lazy">
+        <img src="assets/game/film-07-solis.webp" width="480" height="853" alt="Sợi xích tự buộc" loading="lazy">
+        <img src="assets/game/film-08-orun.webp" width="480" height="853" alt="Tổ chim trên vai" loading="lazy">
+        <img src="assets/game/film-09-neris.webp" width="480" height="853" alt="Nước mắt cũng là nước" loading="lazy">
+        <img src="assets/game/film-10-den.webp" width="480" height="853" alt="Người sợ bóng tối" loading="lazy">
+        <img src="assets/game/film-11-bua.webp" width="480" height="853" alt="Không ai bị bỏ lại" loading="lazy">
+        <img src="assets/game/film-12-het-ca.webp" width="480" height="853" alt="Hết ca" loading="lazy">
+      </div>
+      <a class="button" href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/#phim"><span lang="vi">Xem phim</span><span lang="en">Watch the films</span></a>
     </section>
 
     <!-- Các mục bên dưới lấy dữ liệu từ content.js và chỉ hiện khi có nội dung. -->
     <section id="projects" class="section" hidden>
-      <h2><span lang="vi">Dự án</span><span lang="en">Projects</span></h2>
+      <h2><span lang="vi">Dự án khác</span><span lang="en">Other projects</span></h2>
       <div class="projects" data-list></div>
     </section>
 
@@ -73,6 +164,11 @@
       <p class="contact" data-list></p>
     </section>
   </main>
+
+  <footer class="end">
+    <p><span lang="vi">Code và các dự án mới của mình nằm trên GitHub.</span><span lang="en">My code and new projects live on GitHub.</span></p>
+    <a href="https://github.com/HoangDevFlutter">HoangDevFlutter</a>
+  </footer>
 
   <script src="content.js"></script>
   <script src="main.js"></script>

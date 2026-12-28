@@ -74,6 +74,31 @@
   show("contact", content.email
     ? [link("mailto:" + content.email, text(content.email))] : []);
 
+  // Video trận đấu chỉ chạy khi đang ở trong màn hình, và luôn có nút dừng.
+  var video = document.getElementById("battle");
+  var toggle = document.getElementById("battle-toggle");
+  var stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function play() {
+    var started = video.play();
+    if (started) started.catch(function () {});
+  }
+
+  ["play", "pause"].forEach(function (event) {
+    video.addEventListener(event, function () {
+      toggle.classList.toggle("playing", !video.paused);
+    });
+  });
+  toggle.hidden = false;
+  toggle.addEventListener("click", function () {
+    stopped = !video.paused;
+    if (stopped) video.pause(); else play();
+  });
+  new IntersectionObserver(function (entries) {
+    if (!entries[entries.length - 1].isIntersecting) video.pause();
+    else if (!stopped) play();
+  }, { threshold: 0.35 }).observe(video);
+
   var buttons = document.querySelectorAll("[data-set-lang]");
 
   function setLang(lang) {

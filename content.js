@@ -1,7 +1,7 @@
 // Nội dung của trang. Mục nào để trống thì không hiện lên trang.
 // Chữ cần hai ngôn ngữ viết dạng { vi: "...", en: "..." }, còn lại viết "..." là đủ.
 window.CONTENT = {
-  // Mỗi dự án:
+  // Các dự án khác, ngoài game đã giới thiệu trong index.html. Mỗi dự án:
   // {
   //   name: "Tên dự án",
   //   description: { vi: "Mô tả ngắn", en: "Short description" },

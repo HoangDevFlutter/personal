@@ -1,3 +1,7 @@
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 500; font-display: swap; src: url("assets/fonts/bvp-500.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 700; font-display: swap; src: url("assets/fonts/bvp-700.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 800; font-display: swap; src: url("assets/fonts/bvp-800.woff2") format("woff2"); }
+
 :root {
   color-scheme: light dark;
   --bg: #f3f5f8;
@@ -7,7 +11,7 @@
   --accent: #2456d6;
   --on-accent: #f7f9ff;
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --radius: 8px;
+  --radius: 12px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,7 +40,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 500 1.0625rem/1.6 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -87,56 +91,60 @@ a:hover { color: var(--accent); }
 .lang button:hover { color: var(--ink); }
 .lang button[aria-pressed="true"] {
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 700;
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;
 }
 
-/* Tên */
+/* Màn hình đầu: tên lớn, nhân vật trong game đứng phía trước */
 .hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 2rem;
   min-height: calc(100vh - 4.5rem);
   min-height: calc(100dvh - 4.5rem);
   padding: 0 var(--gutter) clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
 }
 .name {
-  margin-left: -0.06em;
-  font-size: min(31vw, 72vh);
-  font-weight: 750;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  margin-left: -0.07em;
+  font-size: min(28vw, 48vh);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
   white-space: nowrap;
 }
 .a { position: relative; }
 .mark {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
+  inset: 0 0 auto;
   color: var(--accent);
   letter-spacing: 0;
   line-height: inherit;
   text-align: center;
 }
-.intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.75rem 3rem;
-}
+.intro { position: relative; z-index: 1; max-width: 25rem; }
 .intro p {
-  max-width: 24ch;
-  font-size: clamp(1.375rem, 2.4vw, 2.125rem);
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-weight: 700;
   line-height: 1.35;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+.cast {
+  position: absolute;
+  right: calc(var(--gutter) - 1rem);
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  height: min(54vh, 31vw);
+}
+.cast img { width: auto; height: var(--h); margin-left: -2.6vw; }
 
 .button {
   display: inline-flex;
@@ -146,17 +154,145 @@ a:hover { color: var(--accent); }
   border-radius: var(--radius);
   background: var(--accent);
   color: var(--on-accent);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
   transition: background-color 0.2s, transform 0.2s;
 }
 .button:hover { background: var(--ink); color: var(--bg); }
+.button.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--muted); }
+.button.quiet:hover { background: var(--ink); color: var(--bg); box-shadow: none; }
+.button.glass { background: #f4f6fa; color: #12161d; }
+.button.glass:hover { background: #d5dae2; color: #12161d; }
 .button:active { transform: translateY(1px); }
 .button:focus-visible { border-radius: var(--radius); }
 
+/* Game */
+.game { padding: clamp(1rem, 2vw, 2rem) var(--gutter) 0; }
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem clamp(2rem, 6vw, 7rem);
+  padding: clamp(1.5rem, 5vw, 5rem);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0f111d;
+  color: #f4f6fa;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(15 17 29 / 0.94), rgb(15 17 29 / 0.78) 55%, rgb(15 17 29 / 0.35));
+}
+.pitch h2 {
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.pitch p { max-width: 46ch; margin-top: 1.25rem; font-size: 1.125rem; }
+.battle { position: relative; width: clamp(15rem, 24vw, 21rem); }
+.battle video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 1.5rem 4rem rgb(5 6 12 / 0.6);
+}
+.battle button {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.battle button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.panel :focus-visible { outline-color: #f4f6fa; }
+.when-playing, .playing .when-paused { display: none; }
+.playing .when-playing { display: inline; }
+
+/* Bối cảnh */
+.places {
+  display: grid;
+  grid-template: "town lava lava" 1fr "town ice abyss" 1fr "night night abyss" 1fr / 1fr 1fr 1fr;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  height: min(82vw, 78rem);
+}
+.places figure { display: flex; flex-direction: column; min-height: 0; margin: 0; }
+.places div { flex: 1; min-height: 0; border-radius: var(--radius); overflow: hidden; }
+.places img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.places figcaption { padding-top: 0.5rem; color: var(--muted); font-size: 0.9375rem; }
+.town { grid-area: town; }
+.lava { grid-area: lava; }
+.ice { grid-area: ice; }
+.abyss { grid-area: abyss; }
+.night { grid-area: night; }
+
+/* Sáu cấp của thành */
+.lead { color: var(--muted); font-size: 1.125rem; }
+.section h2:has(+ .lead) { margin-bottom: 0.75rem; }
+.keeps {
+  display: grid;
+  grid-template-columns: 283fr 317fr 369fr 372fr 379fr 397fr;
+  align-items: end;
+  gap: clamp(0.5rem, 1.5vw, 1.5rem);
+  margin-top: 2.5rem;
+}
+.keeps img { width: 100%; height: auto; }
+
+/* Phim */
+.films {
+  display: flex;
+  gap: 1rem;
+  margin: 0 calc(var(--gutter) * -1) 2rem;
+  padding: 0 var(--gutter) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+.films:focus-visible { outline-offset: -3px; }
+.films img { flex: none; width: clamp(11rem, 19vw, 17rem); height: auto; border-radius: var(--radius); scroll-snap-align: start; }
+
+/* Cuối trang */
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: clamp(3rem, 8vw, 7rem) var(--gutter) clamp(2rem, 5vw, 4rem);
+}
+.end p { color: var(--muted); font-size: 1.125rem; }
+.end a {
+  max-width: 100%;
+  font-size: clamp(1.75rem, 7.4vw, 7rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+
 /* Các mục nội dung */
-.section { padding: clamp(3.5rem, 8vw, 7rem) var(--gutter); }
+.section { padding: clamp(3rem, 6vw, 5.5rem) var(--gutter); }
 .section h2 {
   margin-bottom: clamp(1.75rem, 4vw, 3rem);
   font-size: clamp(2rem, 5vw, 3.75rem);
@@ -164,7 +300,7 @@ a:hover { color: var(--accent); }
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
-.section h3 { font-size: 1.375rem; font-weight: 650; line-height: 1.35; }
+.section h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.35; }
 .section p { max-width: 60ch; }
 
 .projects {
@@ -186,16 +322,48 @@ a:hover { color: var(--accent); }
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 640px) {
-  .jobs li { grid-template-columns: 1fr; }
-  .intro { flex-direction: column; align-items: flex-start; }
+@media (max-width: 800px) {
+  .hero { justify-content: flex-start; gap: 0.5rem; padding-bottom: 0; }
+  .name { font-size: 29vw; }
+  .cast {
+    position: static;
+    justify-content: center;
+    height: min(92vw, 46vh);
+    margin: auto calc(var(--gutter) * -1) 0;
+    padding-top: 2rem;
+    box-sizing: content-box;
+  }
+  .cast img { margin-left: -9vw; }
+  .cast img:first-child { margin-left: 0; }
+  .panel { grid-template-columns: 1fr; }
+  .panel::before { background: rgb(15 17 29 / 0.8); }
+  .battle { width: min(100%, 20rem); margin-inline: auto; }
+  .places { grid-template: "lava lava" auto "town abyss" auto "ice ice" auto "night night" auto / 1fr 1fr; height: auto; }
+  .town div, .abyss div { aspect-ratio: 5 / 8; }
+  .lava div, .ice div, .night div { aspect-ratio: 2; }
+  .keeps { grid-template-columns: repeat(3, 1fr); row-gap: 1.5rem; }
 }
 
-/* Dấu huyền rơi vào chữ a để hoàn thành cái tên */
+@media (max-width: 640px) {
+  .jobs li { grid-template-columns: 1fr; }
+}
+
+/* Dấu huyền rơi vào chữ a, rồi các nhân vật bước lên */
 @media (prefers-reduced-motion: no-preference) {
   .mark { animation: land 0.7s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .cast img { animation: rise 0.9s calc(0.1s + var(--i) * 0.07s) cubic-bezier(0.16, 1, 0.3, 1) both; }
   @keyframes land {
     from { transform: translateY(-0.12em); }
+  }
+  @keyframes rise {
+    from { transform: translateY(18%); }
+  }
+
+  @supports (animation-timeline: view()) {
+    .places img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    @keyframes settle {
+      from { transform: scale(1.12); }
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
