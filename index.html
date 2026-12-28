@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoàng, lập trình viên Flutter</title>
+  <meta name="description" content="Trang cá nhân của Hoàng, lập trình viên Flutter.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hoàng, lập trình viên Flutter">
+  <meta property="og:description" content="Trang cá nhân của Hoàng, lập trình viên Flutter.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1217">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Chọn ngôn ngữ trước khi trang hiện ra để chữ không bị nháy.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      var browser = (navigator.language || "vi").toLowerCase().indexOf("vi") === 0 ? "vi" : "en";
+      document.documentElement.lang = saved === "vi" || saved === "en" ? saved : browser;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="vi">Tới nội dung chính</span><span lang="en">Skip to content</span></a>
+
+  <header class="bar">
+    <nav id="nav" aria-label="Menu"></nav>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-set-lang="vi" aria-label="Tiếng Việt">VI</button>
+      <button type="button" data-set-lang="en" aria-label="English">EN</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1 class="name">
+        <span class="sr-only">Hoàng</span>
+        <!-- Dấu huyền là một ký tự riêng để tô màu và chuyển động được. -->
+        <span aria-hidden="true">Ho<span class="a">a<span class="mark">`</span></span>ng</span>
+      </h1>
+      <div class="intro">
+        <p>
+          <span lang="vi">Lập trình viên Flutter. Mình làm ứng dụng di động cho iOS và Android.</span>
+          <span lang="en">Flutter developer. I build mobile apps for iOS and Android.</span>
+        </p>
+        <a class="button" href="https://github.com/HoangDevFlutter">
+          <span lang="vi">Xem GitHub</span><span lang="en">View GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Các mục bên dưới lấy dữ liệu từ content.js và chỉ hiện khi có nội dung. -->
+    <section id="projects" class="section" hidden>
+      <h2><span lang="vi">Dự án</span><span lang="en">Projects</span></h2>
+      <div class="projects" data-list></div>
+    </section>
+
+    <section id="experience" class="section" hidden>
+      <h2><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></h2>
+      <ol class="jobs" data-list></ol>
+    </section>
+
+    <section id="skills" class="section" hidden>
+      <h2><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></h2>
+      <p class="skills" data-list></p>
+    </section>
+
+    <section id="contact" class="section" hidden>
+      <h2><span lang="vi">Liên hệ</span><span lang="en">Contact</span></h2>
+      <p class="contact" data-list></p>
+    </section>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
