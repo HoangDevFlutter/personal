@@ -42,7 +42,7 @@ window.CONTENT = {
       company: { vi: "Công ty TNHH MINU Việt Nam", en: "MINU Vietnam Co., Ltd." },
       period: { vi: "02/2025 đến 07/2025", en: "02/2025 to 07/2025" },
       points: [
-        { vi: "Phát hành 3 ứng dụng lên App Store: Melo - AI Song Generator, AI Greeting Card và AI Baby Generator.", en: "Released 3 apps on the App Store: Melo - AI Song Generator, AI Greeting Card and AI Baby Generator." },
+        { vi: "Phát hành 3 ứng dụng lên App Store: Melofi - AI Song Generator, AI Greeting Card và AI Baby Generator.", en: "Released 3 apps on the App Store: Melofi - AI Song Generator, AI Greeting Card and AI Baby Generator." },
         { vi: "Triển khai toàn bộ luồng kiếm tiền: gói đăng ký và mua một lần qua RevenueCat và native IAP, kết hợp quảng cáo AdMob.", en: "Built the full monetization flow: subscriptions and one-time purchases with RevenueCat and native IAP, plus AdMob ads." },
         { vi: "Tích hợp AppsFlyer và Facebook SDK để đo chiến dịch marketing và hành vi người dùng.", en: "Integrated AppsFlyer and the Facebook SDK to measure campaigns and user behavior." },
       ],
