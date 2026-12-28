@@ -2,25 +2,23 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nguyễn Đình Hoàng, Mobile Developer</title>
   <meta name="description" content="Nguyễn Đình Hoàng, Mobile Developer với hơn 2 năm kinh nghiệm phát triển ứng dụng Flutter.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nguyễn Đình Hoàng, Mobile Developer">
   <meta property="og:description" content="Nguyễn Đình Hoàng, Mobile Developer với hơn 2 năm kinh nghiệm phát triển ứng dụng Flutter.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f8">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1217">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bvp-800.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bvp-500.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script>
-    // Chọn ngôn ngữ trước khi trang hiện ra để chữ không bị nháy.
+    // Chọn ngôn ngữ và giao diện trước khi trang hiện ra để không bị nháy.
     (function () {
-      var saved = null;
-      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      var root = document.documentElement, lang = null, theme = null;
+      try { lang = localStorage.getItem("lang"); theme = localStorage.getItem("theme"); } catch (e) {}
       var browser = (navigator.language || "vi").toLowerCase().indexOf("vi") === 0 ? "vi" : "en";
-      document.documentElement.lang = saved === "vi" || saved === "en" ? saved : browser;
+      root.lang = lang === "vi" || lang === "en" ? lang : browser;
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
     })();
   </script>
 </head>
@@ -28,100 +26,147 @@
   <a class="skip" href="#main"><span lang="vi">Tới nội dung chính</span><span lang="en">Skip to content</span></a>
 
   <header class="bar">
-    <nav id="nav" aria-label="Menu"></nav>
-    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
-      <button type="button" data-set-lang="vi" aria-label="Tiếng Việt">VI</button>
-      <button type="button" data-set-lang="en" aria-label="English">EN</button>
+    <a class="brand" href="#top" aria-label="Nguyễn Đình Hoàng"><i class="mark"></i></a>
+    <nav class="pill" id="nav" aria-label="Menu">
+      <a href="#about"><span lang="vi">Giới thiệu</span><span lang="en">About</span></a>
+      <a href="#experience"><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></a>
+      <a href="#projects"><span lang="vi">Dự án</span><span lang="en">Projects</span></a>
+      <a href="#background"><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></a>
+    </nav>
+    <div class="controls">
+      <div class="pill" role="group" aria-label="Ngôn ngữ / Language">
+        <button type="button" data-set-lang="vi" aria-label="Tiếng Việt">VI</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+      <button type="button" class="theme" id="theme" aria-label="Đổi giao diện sáng tối / Toggle theme"><i></i></button>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <h1 class="name">
-        <span class="sr-only">Nguyễn Đình Hoàng</span>
-        <!-- Dấu huyền là một ký tự riêng để tô màu và chuyển động được. -->
-        <span aria-hidden="true">Ho<span class="a">a<span class="mark">`</span></span>ng</span>
+    <section class="hero" id="top">
+      <div class="sky" aria-hidden="true"><i class="glow"></i><i class="planet"></i></div>
+      <a class="notice" href="#projects">
+        <b>Game</b>
+        <span lang="vi">Chơi Tro Tàn Hắc Thạch trên web</span>
+        <span lang="en">Play Ashes of Blackstone online</span>
+      </a>
+      <h1>
+        <span class="hello"><span lang="vi">Xin chào, mình là</span><span lang="en">Hello, I'm</span></span>
+        <span class="who">Nguyễn Đình Hoàng</span>
       </h1>
-      <div class="intro">
-        <p>
-          <span lang="vi">Nguyễn Đình Hoàng, Mobile&nbsp;Developer. Hơn&nbsp;2&nbsp;năm làm ứng&nbsp;dụng Flutter.</span>
-          <span lang="en">Nguyễn Đình Hoàng, Mobile&nbsp;Developer. 2+ years building Flutter&nbsp;apps.</span>
-        </p>
-        <div class="actions">
-          <a class="button" href="#projects"><span lang="vi">Xem dự án</span><span lang="en">See projects</span></a>
-          <a class="button quiet" href="https://github.com/HoangDevFlutter">GitHub</a>
-        </div>
-      </div>
-      <div class="cast">
-        <img src="assets/game/mio.webp" width="257" height="594" alt="Mio" style="--i:3;--h:91%">
-        <img src="assets/game/kael.webp" width="275" height="643" alt="Kael" style="--i:1;--h:97%">
-        <img src="assets/game/rina.webp" width="323" height="645" alt="Rina" style="--i:0;--h:100%">
-        <img src="assets/game/bram.webp" width="334" height="645" alt="Bram" style="--i:2;--h:99%">
-        <img src="assets/game/sera.webp" width="322" height="633" alt="Sera" style="--i:4;--h:93%">
+      <p>
+        <span lang="vi">Mobile Developer, hơn 2 năm phát triển ứng&nbsp;dụng&nbsp;Flutter.</span>
+        <span lang="en">Mobile Developer, 2+ years building Flutter&nbsp;apps.</span>
+      </p>
+      <div class="actions">
+        <a class="button main" href="#projects"><span lang="vi">Xem dự án</span><span lang="en">See projects</span><i aria-hidden="true">→</i></a>
+        <a class="button" href="https://github.com/HoangDevFlutter">GitHub</a>
       </div>
     </section>
 
-    <!-- Giới thiệu, kỹ năng, kinh nghiệm... lấy từ content.js và chỉ hiện khi có nội dung. -->
-    <section id="about" class="row" hidden>
-      <h2><span lang="vi">Giới thiệu</span><span lang="en">About</span></h2>
-      <div class="about" data-list></div>
+    <section id="about" class="wrap">
+      <h2 class="sr-only"><span lang="vi">Giới thiệu</span><span lang="en">About</span></h2>
+      <div class="statement" data-fill="about"></div>
+
+      <div class="bento">
+        <article class="wide">
+          <div class="repo" aria-hidden="true">
+            <span>XWeb</span><span>CRM</span><span>ISS 365</span>
+            <b>core</b>
+          </div>
+          <h3><span lang="vi">Kiến trúc để đi đường dài</span><span lang="en">Architecture for the long run</span></h3>
+          <p>
+            <span lang="vi">Clean Architecture và monorepo nhiều package. Ranh giới module rõ ràng, phần dùng chung chỉ giữ những gì thật sự dùng chung.</span>
+            <span lang="en">Clean Architecture and multi-package monorepos. Clear module boundaries, and a shared core that holds only what is truly shared.</span>
+          </p>
+        </article>
+        <article>
+          <ul class="shipped">
+            <li>XWeb Quản lý</li><li>ISS 365</li><li>Ommani CRM</li><li>Melo</li><li>AI Greeting Card</li><li>AI Baby Generator</li>
+          </ul>
+          <h3><span lang="vi">6 ứng dụng đã phát hành</span><span lang="en">6 apps released</span></h3>
+          <p><span lang="vi">Trên App Store và Google Play.</span><span lang="en">On the App Store and Google Play.</span></p>
+        </article>
+        <article>
+          <div class="call" aria-hidden="true"><i></i><i></i><i></i><b>SIP</b></div>
+          <h3><span lang="vi">Gọi thoại VoIP</span><span lang="en">VoIP calls</span></h3>
+          <p>
+            <span lang="vi">Tích hợp Linphone SDK trên iOS và Android, giữ cuộc gọi chạy nền.</span>
+            <span lang="en">Linphone SDK on iOS and Android, with calls that keep running in the background.</span>
+          </p>
+        </article>
+        <article>
+          <div class="revenue" aria-hidden="true"><span>In-App Purchase</span><span>RevenueCat</span><span>AdMob</span><span>AppsFlyer</span></div>
+          <h3><span lang="vi">Trọn luồng kiếm tiền</span><span lang="en">Full monetization flow</span></h3>
+          <p>
+            <span lang="vi">Gói đăng ký, mua một lần, quảng cáo và đo lường chiến dịch.</span>
+            <span lang="en">Subscriptions, one-time purchases, ads and campaign measurement.</span>
+          </p>
+        </article>
+        <article>
+          <div class="week" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3><span lang="vi">Một tuần để vào việc</span><span lang="en">Up to speed in a week</span></h3>
+          <p>
+            <span lang="vi">Tự học React Native từ đầu và vào dự án thật sau một tuần.</span>
+            <span lang="en">Taught myself React Native from scratch and joined a live project after one week.</span>
+          </p>
+        </article>
+      </div>
     </section>
 
-    <section id="skills" class="row" hidden>
-      <h2><span lang="vi">Kỹ năng</span><span lang="en">Skills</span></h2>
-      <dl class="skills" data-list></dl>
-    </section>
-
-    <section id="experience" class="row" hidden>
+    <section id="experience" class="wrap">
       <h2><span lang="vi">Kinh nghiệm</span><span lang="en">Experience</span></h2>
-      <ol class="timeline" data-list></ol>
+      <div data-fill="experience"></div>
     </section>
 
-    <section id="projects" class="projects">
+    <section id="projects" class="wrap">
       <h2><span lang="vi">Dự án</span><span lang="en">Projects</span></h2>
-      <div class="cards" data-list hidden></div>
-      <div class="panel">
-        <img class="backdrop" src="assets/game/gate.webp" width="1812" height="916" alt="" loading="lazy">
+      <article class="feature">
+        <div class="stage">
+          <img class="backdrop" src="assets/game/gate.webp" width="1812" height="916" alt="" loading="lazy">
+          <img class="hero-left" src="assets/game/rina.webp" width="323" height="645" alt="" loading="lazy">
+          <img class="hero-right" src="assets/game/bram.webp" width="334" height="645" alt="" loading="lazy">
+          <video id="battle" src="assets/game/battle.mp4" poster="assets/game/battle.webp" width="720" height="1400" muted loop playsinline preload="none"></video>
+          <button type="button" id="battle-toggle" hidden>
+            <span class="when-paused"><span lang="vi">Phát</span><span lang="en">Play</span></span>
+            <span class="when-playing"><span lang="vi">Dừng</span><span lang="en">Pause</span></span>
+          </button>
+        </div>
         <div class="pitch">
           <h3><span lang="vi">Tro Tàn Hắc Thạch</span><span lang="en">Ashes of Blackstone</span></h3>
           <p>
-            <span lang="vi">Game thủ thành ghép tướng, chơi màn hình dọc. Triệu hồi anh hùng, ghép tướng giống nhau và giữ cổng thành trước từng đợt thú dữ.</span>
-            <span lang="en">A portrait defense game about merging heroes. Summon them, merge matching ones and hold the gate against waves of beasts.</span>
+            <span lang="vi">Game thủ thành ghép tướng, chơi màn hình dọc ngay trên trình duyệt.</span>
+            <span lang="en">A portrait defense game about merging heroes, played right in the browser.</span>
           </p>
-          <p>
-            <span lang="vi">Chơi miễn phí trên trình duyệt, không cần cài đặt.</span>
-            <span lang="en">Free in the browser, nothing to install. The game is in Vietnamese.</span>
-          </p>
+          <ul>
+            <li><span lang="vi">Triệu hồi anh hùng, ghép tướng giống nhau và giữ cổng thành trước từng đợt thú dữ.</span><span lang="en">Summon heroes, merge matching ones and hold the gate against waves of beasts.</span></li>
+            <li><span lang="vi">124 anh hùng, 41 vị thần và 12 phim ngắn kể chuyện.</span><span lang="en">124 heroes, 41 gods and 12 short story films.</span></li>
+            <li><span lang="vi">Miễn phí, không cần cài đặt hay đăng ký.</span><span lang="en">Free, nothing to install and no sign-up. The game is in Vietnamese.</span></li>
+          </ul>
           <div class="actions">
-            <a class="button" href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/choi/"><span lang="vi">Chơi ngay</span><span lang="en">Play now</span></a>
-            <a class="button glass" href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/"><span lang="vi">Trang game</span><span lang="en">Game site</span></a>
+            <a class="button main" href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/choi/"><span lang="vi">Chơi ngay</span><span lang="en">Play now</span><i aria-hidden="true">→</i></a>
+            <a class="button" href="https://hoangdevflutter.github.io/ashes-of-blackstone-page/"><span lang="vi">Trang game</span><span lang="en">Game site</span></a>
           </div>
         </div>
-        <div class="battle">
-          <video id="battle" src="assets/game/battle.mp4" poster="assets/game/battle.webp" width="720" height="1400" muted loop playsinline preload="none"></video>
-          <button type="button" id="battle-toggle" hidden>
-            <span class="when-paused"><span lang="vi">Phát video</span><span lang="en">Play video</span></span>
-            <span class="when-playing"><span lang="vi">Dừng video</span><span lang="en">Pause video</span></span>
-          </button>
-        </div>
-      </div>
+      </article>
+      <div data-fill="projects"></div>
     </section>
 
-    <section id="education" class="row" hidden>
-      <h2><span lang="vi">Học vấn</span><span lang="en">Education</span></h2>
-      <ol class="timeline" data-list></ol>
-    </section>
-
-    <section id="awards" class="row" hidden>
-      <h2><span lang="vi">Giải thưởng</span><span lang="en">Awards</span></h2>
-      <ol class="timeline" data-list></ol>
+    <section id="background" class="wrap">
+      <h2><span lang="vi">Kỹ năng và học vấn</span><span lang="en">Skills and education</span></h2>
+      <div class="skills" data-fill="skills"></div>
+      <div data-fill="education"></div>
+      <div data-fill="awards"></div>
     </section>
   </main>
 
-  <footer class="end">
-    <p><span lang="vi">Code và các dự án mới của mình nằm trên GitHub.</span><span lang="en">My code and new projects live on GitHub.</span></p>
-    <a class="handle" href="https://github.com/HoangDevFlutter">HoangDevFlutter</a>
-    <p id="email" hidden></p>
+  <footer>
+    <div class="wrap closing">
+      <p><span lang="vi">Code và các dự án mới của mình nằm trên GitHub.</span><span lang="en">My code and new projects live on GitHub.</span></p>
+      <a class="handle" href="https://github.com/HoangDevFlutter">HoangDevFlutter</a>
+      <p id="email" hidden></p>
+    </div>
+    <div class="giant" aria-hidden="true">Hoàng</div>
   </footer>
 
   <script src="content.js"></script>

@@ -1,10 +1,6 @@
 (function () {
   var root = document.documentElement;
   var content = window.CONTENT || {};
-  var titles = {
-    vi: "Nguyễn Đình Hoàng, Mobile Developer",
-    en: "Nguyễn Đình Hoàng, Mobile Developer",
-  };
 
   function el(tag, className, children) {
     var node = document.createElement(tag);
@@ -35,80 +31,74 @@
     return a;
   }
 
-  // Đưa nội dung vào mục và cho mục đó hiện ra. Không có nội dung thì mục vẫn ẩn.
-  function fill(id, nodes) {
-    if (!nodes.length) return;
-    var section = document.getElementById(id);
-    var list = section.querySelector("[data-list]");
-    list.append.apply(list, nodes);
-    list.hidden = false;
-    section.hidden = false;
+  function fill(name, build) {
+    var target = document.querySelector('[data-fill="' + name + '"]');
+    (content[name] || []).forEach(function (item, index) {
+      target.append(build(item, index));
+    });
   }
 
-  function each(items, build) {
-    return (items || []).map(build);
-  }
-
-  function bullets(points) {
-    return points && points.length && el("ul", "", each(points, function (point) {
-      return el("li", "", [text(point)]);
+  function chips(items) {
+    return items && items.length && el("ul", "chips", items.map(function (item) {
+      return el("li", "", [text(item)]);
     }));
   }
 
-  function entry(period, title, place, points) {
-    return el("li", "", [
-      el("p", "period", [text(period)]),
-      el("div", "", [
-        el("h3", "", [text(title)]),
-        el("p", "place", [text(place)]),
-        bullets(points),
+  function details(points, open) {
+    if (!points || !points.length) return null;
+    var node = el("details", "", [
+      el("summary", "", [
+        el("span", "when-closed", [text({ vi: "Xem chi tiết", en: "Show details" })]),
+        el("span", "when-open", [text({ vi: "Thu gọn", en: "Hide details" })]),
       ]),
+      el("ul", "", points.map(function (point) {
+        return el("li", "", [text(point)]);
+      })),
     ]);
+    node.open = !!open;
+    return node;
   }
 
-  fill("about", each(content.about, function (paragraph) {
+  // Một hàng: thời gian hoặc nhãn bên trái, nội dung bên phải.
+  function row(label, children) {
+    return el("article", "row", [el("p", "when", [text(label)]), el("div", "", children)]);
+  }
+
+  fill("about", function (paragraph) {
     return el("p", "", [text(paragraph)]);
-  }));
+  });
 
-  fill("skills", each(content.skills, function (group) {
-    return el("div", "", [
-      el("dt", "", [text(group.name)]),
-      el("dd", "", group.items.reduce(function (nodes, item, index) {
-        return nodes.concat(index ? ", " : [], text(item));
-      }, [])),
+  fill("experience", function (job, index) {
+    var points = job.points || [];
+    return row(job.period, [
+      el("h3", "", [text(job.role)]),
+      el("p", "place", [text(job.company)]),
+      points.length && el("p", "", [text(points[0])]),
+      details(points.slice(1), index === 0),
     ]);
-  }));
+  });
 
-  fill("projects", each(content.projects, function (project) {
-    var image = null;
-    if (project.image) {
-      image = el("img");
-      image.src = project.image;
-      image.alt = "";
-      image.loading = "lazy";
-    }
+  fill("projects", function (project) {
     var name = text(project.name);
-    return el("article", "", [
-      image,
+    return row(project.period, [
       el("h3", "", [project.url ? link(project.url, name) : name]),
-      project.period && el("p", "period", [text(project.period)]),
-      project.description && el("p", "summary", [text(project.description)]),
-      bullets(project.points),
-      project.tech && el("p", "tech", [document.createTextNode(project.tech.join(", "))]),
+      project.description && el("p", "", [text(project.description)]),
+      chips(project.tech),
+      details(project.points),
     ]);
-  }));
+  });
 
-  fill("experience", each(content.experience, function (job) {
-    return entry(job.period, job.role, job.company, job.points);
-  }));
+  fill("skills", function (group) {
+    return row(group.name, [chips(group.items)]);
+  });
 
-  fill("education", each(content.education, function (item) {
-    return entry(item.period, item.degree, item.school);
-  }));
+  fill("education", function (item) {
+    return row(item.period, [el("h3", "", [text(item.degree)]), el("p", "place", [text(item.school)])]);
+  });
 
-  fill("awards", each(content.awards, function (award) {
-    return entry(award.period, award.title, award.note);
-  }));
+  fill("awards", function (award) {
+    return row(award.period, [el("h3", "", [text(award.title)]), el("p", "place", [text(award.note)])]);
+  });
 
   if (content.email) {
     var email = document.getElementById("email");
@@ -116,14 +106,21 @@
     email.hidden = false;
   }
 
-  // Menu gồm đúng những mục đang hiện, theo thứ tự trên trang.
-  document.querySelectorAll("main section[id]:not([hidden])").forEach(function (section) {
-    var item = el("a");
-    item.href = "#" + section.id;
-    section.querySelectorAll("h2 > span").forEach(function (span) {
-      item.append(span.cloneNode(true));
+  // Menu đánh dấu mục đang xem.
+  var links = {};
+  document.querySelectorAll("#nav a").forEach(function (item) {
+    links[item.hash.slice(1)] = item;
+  });
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var item = links[entry.target.id];
+      if (!item) return;
+      if (entry.isIntersecting) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
     });
-    document.getElementById("nav").append(item);
+  }, { rootMargin: "-45% 0px -54% 0px" });
+  document.querySelectorAll("main > section").forEach(function (section) {
+    spy.observe(section);
   });
 
   // Video trận đấu chỉ chạy khi đang ở trong màn hình, và luôn có nút dừng.
@@ -151,22 +148,31 @@
     else if (!stopped) play();
   }, { threshold: 0.35 }).observe(video);
 
-  var buttons = document.querySelectorAll("[data-set-lang]");
+  // Ngôn ngữ và giao diện
+  function remember(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
 
+  var buttons = document.querySelectorAll("[data-set-lang]");
   function setLang(lang) {
     root.lang = lang;
-    document.title = titles[lang];
     buttons.forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.setLang === lang));
     });
   }
-
   buttons.forEach(function (button) {
     button.addEventListener("click", function () {
       setLang(button.dataset.setLang);
-      try { localStorage.setItem("lang", button.dataset.setLang); } catch (e) {}
+      remember("lang", root.lang);
     });
   });
-
   setLang(root.lang);
+
+  document.getElementById("theme").addEventListener("click", function () {
+    var dark = root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    remember("theme", root.dataset.theme);
+  });
 })();

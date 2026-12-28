@@ -4,8 +4,8 @@ Trang cá nhân dạng CV của Nguyễn Đình Hoàng. HTML, CSS và JavaScript
 
 ## Sửa nội dung
 
-- Giới thiệu, kỹ năng, dự án, kinh nghiệm, học vấn, giải thưởng, email: sửa trong `content.js`. Mục nào để trống thì không hiện lên trang.
-- Tên, câu giới thiệu, phần game, link GitHub: sửa trong `index.html`. Mỗi câu có bản `lang="vi"` và `lang="en"`.
+- Giới thiệu, kỹ năng, dự án, kinh nghiệm, học vấn, giải thưởng, email: sửa trong `content.js`. Học vấn, giải thưởng và email để trống thì không hiện lên trang.
+- Tên, câu chào, các ô minh họa, phần game, link GitHub: sửa trong `index.html`. Mỗi câu có bản `lang="vi"` và `lang="en"`.
 - Màu và cỡ chữ: các biến ở đầu `styles.css`.
 
 ## Hình và font

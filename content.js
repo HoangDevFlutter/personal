@@ -1,15 +1,11 @@
 // Nội dung CV. Mục nào để trống thì không hiện lên trang.
 // Chữ cần hai ngôn ngữ viết dạng { vi: "...", en: "..." }, còn lại viết "..." là đủ.
 window.CONTENT = {
-  // Giới thiệu bản thân, mỗi phần tử là một đoạn. Đoạn đầu hiện chữ lớn.
+  // Giới thiệu bản thân, hiện chữ lớn đầu mục. Các ô minh họa bên dưới nằm trong index.html.
   about: [
     {
       vi: "Mình phát triển ứng dụng Flutter, tập trung vào hệ thống quản lý bán hàng và vận hành doanh nghiệp: tồn kho, đơn hàng, hóa đơn, hoàn trả và CRM.",
       en: "I build Flutter apps, mostly sales and business operations systems: inventory, orders, invoices, returns and CRM.",
-    },
-    {
-      vi: "Thế mạnh của mình là kiến trúc và cách tổ chức mã nguồn để phát triển lâu dài. Mình làm việc với Clean Architecture và monorepo nhiều package, giữ ranh giới module rõ ràng để tính năng dễ tái sử dụng cho sản phẩm khác.",
-      en: "My strength is architecture and organizing code for the long run. I work with Clean Architecture and multi-package monorepos, and keep module boundaries clear so features can be reused in other products.",
     },
   ],
 
@@ -20,7 +16,7 @@ window.CONTENT = {
     { name: { vi: "Kiến trúc", en: "Architecture" }, items: ["Clean Architecture", "MVVM", "MVC", "SOLID", "Monorepo"] },
     {
       name: { vi: "Native iOS và Android", en: "Native iOS and Android" },
-      items: ["Linphone SDK (VoIP/SIP)", { vi: "đọc và sửa code Swift, Kotlin có sẵn", en: "reading and fixing existing Swift and Kotlin code" }],
+      items: ["Linphone SDK (VoIP/SIP)", { vi: "Đọc và sửa code Swift, Kotlin có sẵn", en: "Reading and fixing existing Swift and Kotlin code" }],
     },
     { name: { vi: "API và đám mây", en: "APIs and cloud" }, items: ["RESTful API", "Dio", "Firebase", "Supabase"] },
     { name: { vi: "Doanh thu và đo lường", en: "Revenue and analytics" }, items: ["In-App Purchase", "RevenueCat", "AdMob", "AppsFlyer", "Facebook SDK"] },
@@ -28,7 +24,8 @@ window.CONTENT = {
     { name: { vi: "Ngoại ngữ", en: "Languages" }, items: [{ vi: "Tiếng Anh đọc hiểu", en: "English (reading)" }] },
   ],
 
-  // Mỗi công việc, mới nhất đặt trước. points có thể bỏ.
+  // Mỗi công việc, mới nhất đặt trước.
+  // Dòng đầu của points luôn hiện, các dòng sau nằm trong "Xem chi tiết".
   experience: [
     {
       role: "Mobile Developer",
@@ -63,9 +60,7 @@ window.CONTENT = {
   ],
 
   // Dự án, mới nhất đặt trước. Game được giới thiệu riêng trong index.html.
-  // Ngoài các trường bên dưới còn có thể thêm:
-  //   image: "assets/projects/ten-anh.webp"
-  //   url: "https://..."   (ví dụ link App Store)
+  // points nằm trong "Xem chi tiết". Có thể thêm url: "https://..." (ví dụ link App Store).
   projects: [
     {
       name: "Bữa ăn vui vẻ",
