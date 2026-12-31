@@ -18,6 +18,12 @@ CV-style personal site for a mobile developer, published with GitHub Pages. See 
 - **Shape:** 20px radius for tiles and images, full pills for buttons, menus and tags.
 - **Typography:** exactly three typefaces, each with one job. Bricolage Grotesque for the name and headings, Be Vietnam Pro for body text, menus and buttons, JetBrains Mono for technologies and dates. Do not add another typeface.
 - **Privacy:** the site and repository are public. The owner approved showing the work email and a Zalo link in the contact section; the phone number appears only inside that link. Never add a home address, birth date or the original CV file.
+- **Publishing other projects:** this public repository is where the owner publishes projects, each in its own folder served at `/personal/<project>/`. Only packaged builds may be added, never source code:
+  - Build in the project's own repository, which keeps the source, tests, tools and working notes.
+  - The build must have minified code with shortened names, no comments and no source maps.
+  - Before committing, scan the build for secrets, keys, personal data, local paths and internal notes. Anything sent to a browser can be read, so secrets must never be in a build at all.
+  - Test the packaged build itself, not only the source.
+  - Tell the owner exactly which files will become public and get a clear yes before pushing, especially when the source repository is private.
 - **Naming:** the music app is called "Melofi", not "Melo".
 - **Testing:** no test suite or linter. Check changes in a browser at desktop and mobile widths, in both languages and both themes, with no console errors or horizontal overflow.
 
