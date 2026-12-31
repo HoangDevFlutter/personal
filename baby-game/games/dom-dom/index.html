@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1636">
+<title>Đom Đóm</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<style>
+body{background:#0b1636;color:#fff}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.corner{position:absolute;top:calc(6px + env(safe-area-inset-top));width:72px;height:72px;display:grid;place-items:center;touch-action:none;-webkit-touch-callout:none;transition:transform .15s}
+.corner svg{width:66px;height:66px;overflow:visible}
+#home{left:10px;--p:0%;--n:0}#mute{right:10px;transform-origin:50% 0;animation:dua 4s ease-in-out infinite}
+@keyframes dua{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#home .den{fill:color-mix(in srgb,#ffe14a var(--p),#8a7a45)}#home .hao{opacity:var(--n);fill:#ffe14a}
+#home:active{transform:scale(1.12)}
+#mute .sang{fill:#ffb02e}#mute .giay{fill:#e8352e}#mute.off .giay{fill:#4a4560}#mute.off .sang{fill:#6a6480}#mute.off{animation:none}
+#mute .quang{fill:#ffb02e;opacity:.28}#mute.off .quang{opacity:0}
+#tip{position:absolute;left:12px;top:calc(84px + env(safe-area-inset-top));font-size:15px;font-weight:600;background:rgba(5,12,32,.8);padding:5px 10px;border-radius:9px;opacity:0;transition:opacity .2s;pointer-events:none}
+#tip.on{opacity:1}
+#cachchoi{right:88px}#cachchoi svg{width:44px;height:44px;padding:8px;box-sizing:content-box;border-radius:50%;background:#16305a;color:#ffe14a;border:3px solid #ffe14a;overflow:visible}
+.sheet-wrap{background:#050c20cc}.sheet{background:#16305a;color:#fff;border:3px solid #ffe14a;border-radius:26px}.sheet h2{color:#ffe14a}.sheet .btn{background:#ffe14a;color:#12263f;border-radius:26px;min-height:54px;font-size:19px}
+</style>
+</head>
+<body>
+<main class="game">
+  <canvas id="c" tabindex="0" role="img" aria-label="Đêm tối có các con vật đang trốn. Chạm để thắp đom đóm. Phím cách để tìm con tiếp theo."></canvas>
+  <a class="corner" id="home" href="../../index.html" aria-label="Về Kho Game, nhấn giữ"><svg viewBox="0 0 64 64"><circle class="hao" cx="32" cy="42" r="30"/><g stroke="#12263f" stroke-width="2.6" stroke-linejoin="round"><path d="M12 32h40v26H12z" fill="#a56a3c"/><path d="M22 32v26M42 32v26" stroke="#7a4a26"/><path class="den" d="M26 40h12v18H26z"/><path d="M32 4L2 34q5 4 9 0 5 5 10 0 5 5 11 0 6 5 11 0 5 5 10 0 4 4 9 0z" fill="#d9b25c"/><path d="M20 20l-4 10M32 14v14M44 20l4 10" stroke="#a37f35"/></g></svg></a>
+  <button class="corner" id="mute"></button>
+  <span id="tip">Bố mẹ giữ nút để ra</span>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/dom-dom.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

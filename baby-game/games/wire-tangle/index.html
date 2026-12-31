@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e4">
+<title>Mớ Dây Điện</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="ink.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="ring" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Mớ Dây Điện</h1>
+    <button class="ring" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn nhà"></nav>
+  <section class="play" id="play" hidden>
+    <div class="stage" id="stage"><svg class="net" id="net" role="group" aria-label="Mớ dây"></svg></div>
+    <div class="below">
+      <p class="count" id="count" role="status"></p>
+      <p class="say" id="say" role="status"></p>
+      <div class="tools">
+        <button class="loop" id="undo"><b>Lùi</b></button>
+        <button class="loop" id="again"><b>Làm lại</b></button>
+        <button class="loop" id="help-me"><b>Mách</b></button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/wire-tangle.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dcdad3">
+<title>Đoán Tiếng</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="mang"><a class="goc" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M14.5 5L8 12l6.5 7"/></svg></a><h1>Đoán Tiếng</h1><div class="goc hai"><button id="help" aria-label="Cách chơi">?</button><button id="mute"></button></div></header>
+  <div class="so" id="so"></div>
+  <p id="muc" aria-live="polite"></p>
+  <section class="cot" id="cot" aria-label="Các lượt đoán"></section>
+  <section class="khay" id="khay" aria-label="Bàn chữ"></section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/doan-tu.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

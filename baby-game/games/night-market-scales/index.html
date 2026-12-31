@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>Cân Đêm Chợ Đầu Mối</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs id="lights"></defs></svg>
+<main class="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Cân Đêm</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn đêm chợ"></nav>
+  <section class="play" id="play" aria-label="Sạp cân" hidden>
+    <div class="status"><span id="count"></span><span class="points" id="points"></span></div>
+    <div class="stage"><svg id="street" class="street" viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg id="scene" class="scene" aria-hidden="true"></svg><p class="order" id="order"></p></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="bench">
+      <div class="reading"><button class="step" id="less" aria-label="Bớt 100 gam">−</button><output id="value"></output><button class="step" id="more" aria-label="Thêm 100 gam">+</button></div>
+      <div class="ruler" id="ruler" tabindex="0" role="slider" aria-label="Quả cân trên đòn, tính bằng ki-lô-gam" aria-valuemin="0"><div class="track" id="track"><div id="ticks"></div><div id="tried" class="tried" aria-hidden="true"></div><div class="mark" id="mark"></div></div></div>
+      <button class="release" id="release">Thả tay</button>
+    </div>
+    <section class="book" id="book" tabindex="0" aria-label="Sổ cân"></section>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/night-market-scales.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

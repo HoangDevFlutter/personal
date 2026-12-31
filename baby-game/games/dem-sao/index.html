@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b1e">
+<title>Tàu Đêm</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <canvas id="c" tabindex="0" role="application" aria-label="Sân đêm. Kéo ngón tay hoặc dùng phím mũi tên để lái đầu tàu, tàu tự bắn."></canvas>
+  <header class="tren"><a class="nut" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M7 1h2v2H7v2H5v2h2v2h2v2H7V9H5V7H3V5h2V3h2z"/></svg></a><div class="hud"><div class="mang" id="mang" role="img"></div><div class="xp"><i id="xp"></i></div><div class="ga"><span id="ga"></span><i><u id="tg"></u></i></div></div><button class="nut" id="mute"></button><button class="nut" id="dung" aria-label="Dừng"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></header>
+  <p class="noi" id="noi" role="status"></p>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/dem-sao.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

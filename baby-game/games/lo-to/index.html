@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1440">
+<title>Lô Tô Hội Làng</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <section class="sap">
+    <div class="bat" aria-hidden="true"></div>
+    <header class="tren"><a class="bien" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></a><span id="ten"></span><button class="bien" id="mute"></button><button class="bien" id="dung" aria-label="Dừng, chọn hội"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></header>
+    <div class="ho">
+      <button class="cau" id="cau" aria-label="Bốc số tiếp"><span id="so">?</span></button>
+      <div class="loi"><div class="den" id="den" aria-hidden="true"></div><p id="tho" aria-live="polite"></p></div>
+    </div>
+    <div class="qua" id="qua" aria-label="Các số vừa ra"></div>
+  </section>
+  <div class="lang" id="lang"></div>
+  <section class="ve" id="ve" aria-label="Vé của bạn"></section>
+  <footer class="duoi"><button class="xin" id="xin"></button><button class="kinh" id="kinh">Kinh!</button></footer>
+  <div class="bao" id="bao" role="status"></div>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/lo-to.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#4a2a5c">
+<title>Ru Ngủ</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <div class="barn" id="barn">
+    <div class="wall"><div class="moonlight" aria-hidden="true"><svg viewBox="0 0 120 110"><defs><linearGradient id="night-sky" x2="0" y2="1"><stop stop-color="#2b3f8f"/><stop offset="1" stop-color="#7a7fd0"/></linearGradient></defs><rect x="6" y="6" width="108" height="98" rx="20" fill="#8a5a58"/><rect x="15" y="15" width="90" height="80" rx="13" fill="url(#night-sky)"/><circle cx="66" cy="50" r="22" fill="#fff3c4"/><circle cx="57" cy="44" r="19" fill="#465199"/><g fill="#fff"><circle cx="30" cy="34" r="2.500"/><circle cx="36" cy="72" r="3"/><circle cx="92" cy="28" r="2.500"/><circle cx="93" cy="76" r="2"/></g><g id="kept-stars" fill="#ffe9a8"></g><path d="M60 15V95M15 55H105" stroke="#8a5a58" stroke-width="6"/></svg></div>
+      <button class="lamp is-on" id="lamp"><svg viewBox="0 0 100 130" aria-hidden="true"><path d="M50 0V26" stroke="#2f1a35" stroke-width="5"/><path d="M30 34Q50 14 70 34Z" fill="#5c3558"/><rect x="24" y="33" width="52" height="8" rx="4" fill="#7a4a6c"/><path class="glass" d="M30 41H70Q80 72 68 96H32Q20 72 30 41Z"/><path class="flame" d="M50 52Q64 70 56 84 50 92 44 84 36 70 50 52Z"/><rect x="26" y="95" width="48" height="13" rx="6" fill="#5c3558"/></svg></button></div>
+    <div class="beds" id="beds"></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="shelf" id="shelf"></div>
+  </div>
+  <div class="dark" id="dark" aria-hidden="true"></div>
+  <div class="night-stars" id="stars" aria-hidden="true"></div>
+  <a class="corner is-home" id="home" href="../../index.html" aria-label="Về Kho Game, nhấn giữ"><svg viewBox="0 0 24 24"><path d="M4 12 12 5l8 7M7 11v8h10v-8"/></svg></a>
+  <button class="corner is-mute" id="mute"></button>
+  <span class="tip" id="tip" role="status">Bố mẹ giữ nút lâu một chút</span>
+  <button class="sun" id="sun" aria-label="Sáng mai" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#f7b84a" stroke-width="7" stroke-linecap="round"><path d="M50 6V17M50 83V94M6 50H17M83 50H94M19 19 27 27M73 73 81 81M81 19 73 27M27 73 19 81"/></g><circle cx="50" cy="50" r="25" fill="#ffd98a"/><path d="M40 48Q43 52 46 48M54 48Q57 52 60 48M43 58Q50 65 57 58" fill="none" stroke="#a8662a" stroke-width="3" stroke-linecap="round"/></svg></button>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/sleepy-farm.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

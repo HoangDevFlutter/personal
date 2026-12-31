@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1e2a">
+<title>Mèo Đêm</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="chalk" id="home" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Mèo Đêm</h1>
+    <button class="chalk" id="mute"></button>
+  </header>
+  <nav class="roof" id="roof" aria-label="Chọn nhà"></nav>
+  <section class="night" id="night" hidden>
+    <div class="stage"><svg class="house" id="house" tabindex="0" role="application" aria-label="Trong nhà"></svg></div>
+    <div class="below">
+      <p class="say" id="say" role="status"></p>
+      <div class="tools">
+        <button class="tool" id="wait"><svg viewBox="0 0 40 40"><path d="M20 21c7 0 11 6 11 10s-4 5-11 5-11-1-11-5 4-10 11-10z"/><circle cx="8" cy="18" r="4"/><circle cx="15" cy="9" r="4.4"/><circle cx="25" cy="9" r="4.4"/><circle cx="32" cy="18" r="4"/></svg><span>Đợi</span></button>
+        <button class="tool" id="meow"><svg viewBox="0 0 40 40"><path d="M4 6h32v20H20l-9 9v-9H4z"/></svg><span>Kêu <b id="meow-count">0</b></span></button>
+        <button class="tool" id="undo"><svg viewBox="0 0 40 40"><path class="line" d="M9 14h14a9 9 0 0 1 0 18h-9M16 6l-8 8 8 8"/></svg><span>Lùi</span></button>
+        <button class="tool" id="hint"><svg viewBox="0 0 40 40"><path d="M27 5A16 16 0 1 0 36 27 13 13 0 0 1 27 5z"/></svg><span>Mách</span></button>
+      </div>
+      <div class="links"><button class="leave" id="leave">Về mái nhà</button><span id="steps"></span><button class="leave" id="again">Làm lại</button></div>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/night-cat.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

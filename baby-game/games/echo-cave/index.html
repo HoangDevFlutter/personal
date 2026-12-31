@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d2f55">
+<title>Hang Vọng</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Hang Vọng</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Những hang đã in"></section>
+  <section class="play" id="play" aria-label="Trong hang" hidden>
+    <div class="state" id="state"></div>
+    <div class="window" id="window"><canvas id="cave" tabindex="0" role="img" aria-label="Hang tối. Mũi tên để đi, phím cách để ném đá, V để vỗ tay."></canvas></div>
+    <div class="foot" id="foot"><p class="say" id="say" role="status"></p><div class="choices"><button class="sheet-button" id="light">Thắp đèn</button><button class="sheet-button" id="again">Vào lại</button><button class="sheet-button" id="clap">Vỗ tay</button></div></div>
+    <div class="after" id="after" hidden></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/echo-cave.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

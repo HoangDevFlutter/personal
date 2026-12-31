@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd21f">
+<title>Ai Nói Thật</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs id="patterns"></defs></svg>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Ai Nói Thật</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Chọn vụ án"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Vụ án" hidden>
+    <div class="scene">
+      <p class="caption" id="caption"></p>
+      <div class="lineup" id="lineup" role="group" aria-label="Những người bị nghi"></div>
+    </div>
+    <p class="rule" id="rule"></p>
+    <div class="talk" id="talk" role="group" aria-label="Lời khai"></div>
+    <div class="desk">
+      <p class="say" id="say" role="status"></p>
+      <div class="buttons" id="buttons"><button id="hint"></button><button id="wipe">Xóa dấu</button><button class="solve" id="solve">Phá án</button></div>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/who-tells-truth.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

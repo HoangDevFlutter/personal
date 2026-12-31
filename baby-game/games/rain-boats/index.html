@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7cc9ee">
+<title>Thuyền Giấy Mùa Mưa</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="corner parent" id="home" href="../../index.html" aria-label="Quay lại, nhấn giữ"><svg viewBox="0 0 24 24"><path d="M4 12 12 5l8 7M7 11v8h10v-8"/></svg></a>
+    <h1>Thuyền Giấy</h1>
+    <button class="corner parent" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn nơi thả thuyền"></nav>
+  <section class="folding" id="folding" aria-label="Gấp thuyền" hidden>
+    <button class="sheet-of-paper" id="sheet" aria-label="Chạm để gấp giấy"><svg id="sheet-art" viewBox="-78 -78 156 156" aria-hidden="true"></svg></button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="papers" id="papers"></div>
+  </section>
+  <section class="journey" id="journey" aria-label="Dòng nước mưa" hidden>
+    <svg id="water" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="party" id="party" hidden>
+      <button class="folded" id="again" aria-label="Gấp thuyền khác, đi lại lần nữa"></button>
+      <button class="folded" id="next"></button>
+      <button class="folded is-small" id="to-front" aria-label="Chọn nơi khác"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M6 6h21v21H6z" fill="#ff6b5e"/><path d="M33 6h21v21H33z" fill="#ffc93c"/><path d="M6 33h21v21H6z" fill="#58c470"/><path d="M33 33h21v21H33z" fill="#4b9dff"/></svg></button>
+    </div>
+  </section>
+  <p class="tip" id="tip">Bố mẹ giữ nút một chút nhé</p>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/rain-boats.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

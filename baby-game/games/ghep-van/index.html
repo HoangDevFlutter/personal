@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#6fb3c4">
+<title>Dấu Biến Hình</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="tren"><a class="cuc" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a><div class="ten" id="ten"></div><button class="cuc" id="mute"></button><button class="cuc" id="dung" aria-label="Tấm chăn hình"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button></header>
+  <section class="bong" id="bong"></section>
+  <section class="san" id="san"><button class="hinh" id="hinh" aria-label="Nghe lại"></button></section>
+  <p class="noi" id="noi" role="status"></p>
+  <section class="chu" id="chu" aria-label="Tiếng đang ghép"></section>
+  <section class="khay" id="khay" aria-label="Khay dấu và chữ"></section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/ghep-van.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

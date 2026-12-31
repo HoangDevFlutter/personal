@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#8fd3e8">
+<title>Tắm Cho Voi</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<style>
+body{background:#8fd3e8;color:#4a3226;--focus:#fff}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.nan{position:absolute;top:calc(8px + env(safe-area-inset-top));width:68px;height:68px;padding:0;display:grid;place-items:center;touch-action:none;-webkit-touch-callout:none;transition:transform .15s}
+.nan svg{width:64px;height:64px;overflow:visible;filter:drop-shadow(0 4px 3px rgba(60,40,30,.35))}
+#home{left:10px;--p:0}#mute{right:10px}.nan:active{transform:scale(1.08,.9)}
+#home .cua{fill:color-mix(in srgb,#ffe066 calc(var(--p)*100%),#8a5a3c)}
+#home::after{content:"";position:absolute;left:6px;bottom:-9px;height:9px;width:calc(56px*var(--p));border-radius:6px;background:#ffd23f}
+#mute.off .chim{filter:grayscale(1) brightness(.85)}#mute.off .hat{display:none}
+#tip{position:absolute;left:12px;top:calc(88px + env(safe-area-inset-top));font-size:15px;font-weight:700;background:#fff4dc;padding:6px 12px;border-radius:14px 16px 13px 17px;opacity:0;transition:opacity .2s;pointer-events:none}#tip.on{opacity:1}
+#cachchoi{right:86px}#cachchoi svg{width:46px;height:46px;padding:7px;box-sizing:content-box;border-radius:50%;background:#fff3dd;color:#b9502a;box-shadow:inset 0 -5px 0 #ecd3a8,0 3px 5px #0003}
+.sheet-wrap{background:#4a2a1899}.sheet{background:#fff3dd;color:#5a2d14;border-radius:30px;box-shadow:inset 0 -8px 0 #ecd3a8,0 10px 24px #0005}.sheet h2{color:#b9502a}.sheet .btn{background:#e8743b;color:#fff;border-radius:28px;min-height:56px;font-size:19px;box-shadow:inset 0 -6px 0 #b9502a}
+</style>
+</head>
+<body>
+<main class="game">
+  <canvas id="c" tabindex="0" role="img" aria-label="Chú voi con lấm bùn. Kéo ngón tay để tắm. Phím cách để tắm giúp một chỗ."></canvas>
+  <a class="nan" id="home" href="../../index.html" aria-label="Về Kho Game, nhấn giữ"><svg viewBox="0 0 64 64"><defs><radialGradient id="g1" cx=".35" cy=".25"><stop offset="0" stop-color="#ffb199"/><stop offset="1" stop-color="#e0674d"/></radialGradient><radialGradient id="g2" cx=".35" cy=".25"><stop offset="0" stop-color="#fff1cf"/><stop offset="1" stop-color="#f0c987"/></radialGradient></defs><path d="M13 30q19-8 38 1l-2 25q-17 6-34 0z" fill="url(#g2)"/><path class="cua" d="M26 40q6-6 12 0l1 18q-7 2-14 0z"/><path d="M32 4Q36 4 59 29q3 7-5 7-22-5-44 0-8 0-5-7Q28 4 32 4z" fill="url(#g1)"/></svg></a>
+  <button class="nan" id="mute"><svg viewBox="0 0 64 64"><defs><radialGradient id="g3" cx=".35" cy=".3"><stop offset="0" stop-color="#ffe48a"/><stop offset="1" stop-color="#f2ae2e"/></radialGradient></defs><g class="chim"><path d="M10 36Q10 14 32 14t22 22-22 20-22-20z" fill="url(#g3)"/><path d="M12 38Q-2 34 4 48q8 4 14-4z" fill="#e8952a"/><path d="M50 30l13 5-13 6z" fill="#ef6a4a"/><circle cx="41" cy="29" r="5" fill="#fff"/><circle cx="42" cy="29" r="2.8" fill="#3a2a22"/><path d="M20 38q8 12 18 2-8-8-18-2z" fill="#e8952a"/></g><g class="hat" fill="#fff"><path d="M46 14V3l9-2v10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="44" cy="14" r="4"/><circle cx="53" cy="12" r="4"/></g></svg></button>
+  <span id="tip">Bố mẹ giữ nút để ra</span>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/tam-cho-voi.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

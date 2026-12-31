@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd52e">
+<title>Ngày Phơi Đồ</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Ngày Phơi Đồ</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Các ngày phơi"></section>
+  <section class="play" id="play" aria-label="Đang phơi" hidden>
+    <div class="room"><div class="board" id="board" tabindex="0" role="application" aria-label="Dây phơi. N để chọn món, mũi tên để đi, phím cách để treo."><div class="sky" id="sky"></div><div class="yard" id="yard"></div></div></div>
+    <p class="spoken" id="spoken" aria-live="polite"></p>
+    <div class="side">
+      <div class="tub" id="tub" role="group" aria-label="Chậu đồ ướt"></div>
+      <div class="foot" id="foot"><p class="say" id="say" role="status"></p><div class="choices"><button class="flap" id="ask">Nhờ chị</button><button class="flap" id="again">Cất hết</button><button class="flap" id="undo">Lùi</button></div></div>
+      <div class="after" id="after" hidden></div>
+    </div>
+  </section>
+  <div class="carried" id="carried" aria-hidden="true" hidden></div>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/laundry-day.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

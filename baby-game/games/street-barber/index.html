@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f3c66b">
+<title>Hớt Tóc Vỉa Hè</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <div class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Về Kho Game, nhấn giữ"><svg viewBox="0 0 24 24"><path d="M4 12 12 5l8 7M7 11v8h10v-8"/></svg></a>
+    <button class="back" id="back" aria-label="Ra vỉa hè"></button>
+    <button class="undo" id="undo" aria-label="Lùi lại"></button>
+    <span class="gap"></span>
+    <button class="corner" id="mute"></button>
+  </div>
+  <span class="tip" id="tip" role="status">Bố mẹ giữ nút lâu một chút</span>
+  <section class="front" id="front" aria-label="Khách đang chờ"></section>
+  <section class="play" id="play" aria-label="Trước gương" hidden>
+    <div class="glass" id="glass"><canvas id="mirror" tabindex="0" role="img" aria-label="Khách ngồi trước gương. Dùng phím mũi tên để đưa đồ nghề."></canvas><i class="hint" id="hint" aria-hidden="true" hidden><svg viewBox="0 0 60 60"><g stroke="#33262e" stroke-width="3.500" stroke-linejoin="round"><path d="M27 33 47 5 51 12 33 37ZM33 33 13 5 9 12 27 37Z" fill="#cfd8dc"/><circle cx="20" cy="45" r="9" fill="#e2402f"/><circle cx="40" cy="45" r="9" fill="#e2402f"/></g></svg></i></div>
+    <div class="strip"><p class="wish" id="wish" role="status"></p><div class="choices" id="choices" hidden></div></div>
+    <div class="tools" id="tools"></div>
+  </section>
+  <div class="photo-view" id="photo" hidden></div>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/street-barber.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

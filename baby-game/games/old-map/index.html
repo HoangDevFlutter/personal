@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5a3a1c">
+<title>Bản Đồ Cũ</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Bản Đồ Cũ</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Chọn đảo"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Trên đảo" hidden>
+    <div class="scene" id="scene-frame"><svg id="scene" viewBox="0 0 360 210" preserveAspectRatio="xMidYMax slice" role="img"></svg><span class="steps" id="steps"></span><svg id="compass" class="compass" viewBox="-34 -34 68 68" role="img"></svg></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="map-frame" id="map-frame"><svg id="map" role="img" aria-label="Bản đồ, chạm để cắm dấu chỗ bạn nghĩ mình đang đứng"></svg></div>
+    <div class="tools">
+      <button class="wax" id="turn-left" aria-label="Quay trái"><svg viewBox="0 0 24 24"><path d="M9 4L4 9l5 5M4 9h9a6 6 0 0 1 6 6v5"/></svg></button>
+      <button class="wax is-big" id="walk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg><span>Tiến</span></button>
+      <button class="wax" id="turn-right" aria-label="Quay phải"><svg viewBox="0 0 24 24"><path d="M15 4l5 5-5 5M20 9h-9a6 6 0 0 0-6 6v5"/></svg></button>
+      <button class="wax is-red" id="dig">Đào</button>
+      <button class="wax" id="ask">Dò</button>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/old-map.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

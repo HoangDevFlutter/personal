@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5b3a">
+<title>Gộp Bánh</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="hud">
+    <div class="l"><a class="ic" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M14.5 5L8 12l6.5 7"/></svg></a><div class="don" id="don" role="img"></div></div>
+    <div class="tem"><svg viewBox="0 0 124 124" aria-hidden="true"><path d="M116.0 62.0L121.3 71.4L113.4 78.7L115.5 89.2L105.7 93.7L104.4 104.4L93.7 105.7L89.2 115.5L78.7 113.4L71.4 121.3L62.0 116.0L52.6 121.3L45.3 113.4L34.8 115.5L30.3 105.7L19.6 104.4L18.3 93.7L8.5 89.2L10.6 78.7L2.7 71.4L8.0 62.0L2.7 52.6L10.6 45.3L8.5 34.8L18.3 30.3L19.6 19.6L30.3 18.3L34.8 8.5L45.3 10.6L52.6 2.7L62.0 8.0L71.4 2.7L78.7 10.6L89.2 8.5L93.7 18.3L104.4 19.6L105.7 30.3L115.5 34.8L113.4 45.3L121.3 52.6z" fill="var(--nhu)" stroke="var(--muc)" stroke-width="2"/><circle cx="62" cy="62" r="47" fill="var(--giay)" stroke="var(--nen)" stroke-width="2.5"/></svg><b id="score">0</b><span id="best"></span></div>
+    <div class="r"><div class="next"><span>Kế</span><i id="next" role="img"></i></div><button class="ic" id="mute"></button></div>
+  </header>
+  <canvas id="c" tabindex="0" role="application" aria-label="Mâm bánh. Mũi tên trái phải để di chuyển, phím cách để thả, phím L để lắc mâm."></canvas>
+  <footer>
+    <button class="ve" id="again">Ván mới</button>
+    <button class="shake" id="shake"><span>Lắc<br>mâm</span></button>
+    <button class="ve" id="day"></button>
+    <button class="chain" id="chain" aria-label="Các loại bánh và hộp mứt"></button>
+  </footer>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/gop-banh.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

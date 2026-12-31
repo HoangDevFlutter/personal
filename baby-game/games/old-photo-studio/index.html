@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b2622">
+<title>Hiệu Ảnh Ngày Xưa</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="card" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <button class="title" id="menu"><b id="caption"></b><span id="count"></span></button>
+    <button class="card" id="mute"></button>
+  </header>
+  <div class="album" id="album">
+    <figure class="photo" id="first-frame"><canvas id="first" tabindex="0" aria-label="Tấm ảnh thứ nhất. Mũi tên để đưa dấu, Enter để chọn"></canvas></figure>
+    <figure class="photo" id="second-frame"><canvas id="second" aria-label="Tấm ảnh thứ hai"></canvas></figure>
+  </div>
+  <p class="note" id="note" role="status"></p>
+  <nav class="actions">
+    <button id="zoom" aria-pressed="false">Phóng to</button>
+    <button id="hint">Gợi ý</button>
+  </nav>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/old-photo-studio.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

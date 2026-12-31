@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+<rect width="600" height="800" fill="#f8f1dd"/>
+<text x="44" y="206" font-family="'Times New Roman',serif" font-weight="700" font-size="196" fill="#14694a" letter-spacing="-8">15</text>
+<g font-family="'Times New Roman',serif" font-weight="700" fill="#c3202f" text-anchor="end"><text x="556" y="128" font-size="42">Tháng Giêng</text><text x="556" y="182" font-size="42">Ngày rằm</text></g>
+<g stroke="#14694a" stroke-opacity=".25" stroke-width="2"><path d="M172 246v384M44 374h512"/><path d="M300 246v384M44 502h512"/><path d="M428 246v384M44 630h512"/></g>
+<polyline points="108,310 236,310" fill="none" stroke="#bfe0c4" stroke-width="98" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="364,310 492,310" fill="none" stroke="#f6c3b0" stroke-width="98" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="108,438 236,438 236,566 108,566" fill="none" stroke="#c3202f" stroke-width="98" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="364,438 492,438" fill="none" stroke="#bcd5ef" stroke-width="98" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="364,566 492,566" fill="none" stroke="#f6dc8f" stroke-width="98" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="'Tahoma','Avenir Next',sans-serif" font-weight="700" text-anchor="middle"><text x="108" y="323" font-size="38" fill="#22302b">bánh</text><text x="236" y="323" font-size="38" fill="#22302b">chưng</text><text x="364" y="323" font-size="38" fill="#22302b">phở</text><text x="492" y="323" font-size="38" fill="#22302b">bò</text><text x="108" y="451" font-size="38" fill="#fff">uống</text><text x="236" y="451" font-size="38" fill="#fff">nước</text><text x="364" y="451" font-size="38" fill="#22302b">nón</text><text x="492" y="451" font-size="38" fill="#22302b">lá</text><text x="108" y="579" font-size="38" fill="#fff">nguồn</text><text x="236" y="579" font-size="38" fill="#fff">nhớ</text><text x="364" y="579" font-size="38" fill="#22302b">chợ</text><text x="492" y="579" font-size="38" fill="#22302b">Tết</text></g>
+<rect x="44" y="246" width="512" height="384" fill="none" stroke="#14694a" stroke-width="5"/>
+<path d="M600 640L430 800H600Z" fill="#cbbd98"/><path d="M600 640L430 800C470 740 474 706 462 664C510 676 556 670 600 640Z" fill="#fffaf0" stroke="#a99a74" stroke-width="3"/>
+</svg>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<title>Đom Đóm Dẫn Đường</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Đom Đóm Dẫn Đường</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn khu rừng"></nav>
+  <section class="play" id="play" aria-label="Rừng đêm" hidden>
+    <div class="status"><span id="flock"></span><span id="steps"></span></div>
+    <div class="woods" id="woods" tabindex="0" role="application" aria-label="Rừng đêm. Mũi tên để đi."><svg id="board" class="board" aria-hidden="true"></svg></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="tools"><button id="release"></button><button id="listen"><b>Gọi vịt</b><span>mất 2 bước</span></button><button id="restart"><b>Đi lại</b><span>từ đầu</span></button></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/firefly-trail.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8fd6f7">
+<title>Xe Cẩu Tí Hon</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="foam parent" id="home" href="../../index.html" aria-label="Về Kho Game, nhấn giữ"><svg viewBox="0 0 24 24"><path d="M4 12 12 5l8 7M7 11v8h10v-8"/></svg></a>
+    <h1 id="title">Xe Cẩu Tí Hon</h1>
+    <button class="foam parent" id="mute"></button>
+  </header>
+  <nav class="shelf" id="shelf" aria-label="Chọn đồ để xếp"></nav>
+  <section class="yard" id="yard" hidden>
+    <svg class="picture" id="picture" tabindex="0" role="application" aria-label="Sân xếp khối. Mũi tên để chọn khối, phím cách để cẩu và để thả"></svg>
+    <div class="corner"><button class="foam" id="to-shelf" aria-label="Về kệ đồ chơi"><svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z"/></svg></button><button class="foam" id="dance" aria-label="Cho các khối nhảy múa"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg></button><button class="foam" id="tidy" aria-label="Dọn sân"><svg viewBox="0 0 24 24"><path d="M14 4l-4 8M6 12h9l2 8H4z"/></svg></button></div>
+    <div class="after" id="after" hidden><button class="foam large" id="again" aria-label="Xem lại"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-3-5.700M20 3v5h-5"/></svg></button><button class="foam large is-next" id="next" aria-label="Xếp món khác"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></div>
+  </section>
+  <span id="say" class="say" role="status"></span>
+  <span id="tip" role="status">Bố mẹ giữ nút lâu một chút</span>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/tiny-crane.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

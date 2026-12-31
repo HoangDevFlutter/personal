@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b56a4">
+<title>Bến Phà Giờ Cao Điểm</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs id="patterns"></defs></svg>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Bến Phà</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn chuyến phà"></nav>
+  <section class="play" id="play" aria-label="Bến phà" hidden>
+    <div class="gauge" id="gauge"><span id="count"></span><div class="balance" id="balance" role="img"><i class="next" id="needle-next"></i><i class="needle" id="needle"></i></div><span id="points"></span></div>
+    <div class="water" id="water" tabindex="0" role="application" aria-label="Sàn phà. Mũi tên để chọn làn, Enter để cho xe lên."><svg id="board" class="board" aria-hidden="true"></svg></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="road" id="road"><button class="bay" id="bay"></button><div class="line" id="line" role="img" aria-label="Hàng xe đang chờ"></div></div>
+    <div class="tools"><button id="undo">Lùi xe</button><button id="hint">Gợi ý</button><button id="leave">Bỏ lại</button><button class="depart" id="depart">Nhổ neo</button></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/ferry-queue.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

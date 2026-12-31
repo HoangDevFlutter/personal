@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9dfbd">
+<title>Lùa Trâu</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <canvas class="backdrop" id="backdrop" aria-hidden="true"></canvas>
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Lùa Trâu</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Chọn buổi chiều"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Cánh đồng" hidden>
+    <div class="board"><div class="sky" id="sky" role="img"><i id="sun"></i></div><p class="count" id="count"></p><p class="say" id="say" role="status"></p><button class="horn" id="horn"></button></div>
+    <div class="field" id="field"><canvas id="picture"></canvas><ul class="wanted" id="goals" hidden></ul></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/buffalo-herd.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

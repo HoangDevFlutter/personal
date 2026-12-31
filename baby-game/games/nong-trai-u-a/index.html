@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#bfe6f2">
+<title>Nông Trại Ú Òa</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <canvas id="c" tabindex="0" role="img" aria-label="Nông trại len. Các bạn thú trốn sau bụi, chạm vào bụi để ú òa. Phím cách để tìm giúp một bạn."></canvas>
+  <a class="len" id="home" href="../../index.html" aria-label="Về Kho Game, nhấn giữ"><svg viewBox="0 0 24 24"><path d="M4 12 12 5l8 7M7 11v8h10v-8"/></svg></a>
+  <button class="len" id="so" aria-label="Các bạn đã gặp"><svg viewBox="0 0 24 24"><path d="M12 19C5 14 4 11 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 2-1 5-8 10z"/></svg></button>
+  <button class="len" id="mute"></button>
+  <b id="nhan" aria-live="polite"></b>
+  <span id="tip">Bố mẹ giữ nút để ra</span>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/nong-trai-u-a.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14120e">
+<title>Rối Bóng Kể Chuyện</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs id="lights"></defs></svg>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Rối Bóng Kể Chuyện</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn vở diễn"></nav>
+  <form class="maker" id="maker" hidden></form>
+  <section class="theatre" id="theatre" aria-label="Sân khấu" hidden>
+    <div class="screen">
+      <svg class="scene" id="scene" viewBox="0 0 400 400" aria-hidden="true"></svg>
+      <div class="curtain" id="curtain" aria-hidden="true"><i></i><i></i><b id="scene-name"></b></div>
+      <svg class="audience" id="audience" viewBox="0 0 400 46" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <div class="thrown" id="thrown" aria-hidden="true"></div>
+      <p class="shout" id="shout" aria-hidden="true"></p>
+    </div>
+    <div class="wings">
+      <div class="telling" role="status"><p class="line" id="line"></p><p class="hint" id="hint"></p></div>
+      <div class="cast" id="cast" role="group" aria-label="Chọn con rối"></div>
+      <div class="tools" id="tools"><button id="act">Làm trò</button><button id="smaller">Nhỏ lại</button><button id="larger">Lớn lên</button><button class="lower" id="lower">Hạ màn</button></div>
+      <div class="tools" id="watching" hidden><button id="pause">Dừng</button><button id="again">Xem từ đầu</button><button class="lower" id="leave">Thôi xem</button></div>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/paper-theatre.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

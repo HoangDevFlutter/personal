@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e6">
+<title>Cây Cảnh</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Cây Cảnh</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Các khung cửa"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Cây trong khung cửa" hidden>
+    <div class="years" id="years" role="img"></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="window" id="window"><svg id="garden" role="img"></svg></div>
+    <div class="hands" id="hands" role="group" aria-label="Việc làm với ngọn đang chọn"></div>
+    <div class="season"><button class="stone" id="back">Lùi</button><button class="stone" id="ask">Hỏi</button><button class="stone is-main" id="grow">Sang năm</button></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/bonsai-years.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a332c">
+<title>Phố Cổ Chồng Tầng</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="daub" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a>
+    <button class="title" id="menu"><b id="street-name"></b><span id="score"></span></button>
+    <button class="daub" id="mute"></button>
+  </header>
+  <p class="wish" id="wish" role="status"></p>
+  <div class="street"><canvas id="street" aria-label="Căn nhà đang xây. Chạm để thả tầng"></canvas></div>
+  <nav class="actions">
+    <button id="roof"><span>Đội mái</span><b id="roof-points"></b></button>
+    <button id="drop">Thả tầng</button>
+  </nav>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/old-quarter-stack.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

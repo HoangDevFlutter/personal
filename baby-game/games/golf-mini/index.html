@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7b267">
+<title>Gôn Sân Thượng</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <canvas id="c" tabindex="0" role="application" aria-label="Kéo ngược rồi thả để đánh. Phím mũi tên trái phải để ngắm, lên xuống chỉnh lực, phím cách để đánh."></canvas>
+  <header class="tren"><a class="khoi" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></a><div class="bang"><b id="ten"></b><span id="gay"></span></div><button class="khoi" id="mute"></button><button class="khoi" id="dung" aria-label="Dừng, chọn lỗ"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></header>
+  <p class="noi" id="noi" role="status"></p>
+  <button class="khoi chu" id="bo" hidden>Bỏ qua lỗ này</button>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/golf-mini.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a2326">
+<title>Gói Đồ Về Quê</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Gói Đồ Về Quê</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Các chuyến về quê"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Chỗ để đồ" hidden>
+    <p class="say" id="say" role="status"></p>
+    <div class="window" id="window"><svg id="stage" role="img"></svg></div>
+    <div class="tray" id="tray" role="group" aria-label="Đồ chưa xếp"></div>
+    <div class="tools" id="tools"><button class="patch" id="ask">Nhờ mẹ</button><button class="patch" id="clear">Lấy hết ra</button><button class="patch is-main" id="turn">Xoay</button></div>
+    <div class="after" id="after" hidden></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/homeward-luggage.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffc987">
+<title>Chợ Nổi</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="hud">
+    <a class="ic" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M14.5 5L8 12l6.5 7"/></svg></a>
+    <button class="lvl" id="btnLevels"><b id="lvl">Màn 1</b><span id="moves">0 lượt</span></button>
+    <button class="ic" id="btnMute" aria-label="Âm thanh"></button>
+  </header>
+  <section class="pole" aria-live="polite">
+    <div class="bamboo" aria-hidden="true"></div>
+    <div class="wish" id="wish"></div>
+    <p id="say"></p>
+    <div class="tips" id="tips"></div>
+  </section>
+  <section class="river" id="river" aria-label="Các ghe hàng"></section>
+  <footer class="tools">
+    <button class="btn" id="btnUndo">Hoàn tác</button>
+    <button class="btn" id="btnHint">Gợi ý</button>
+    <button class="btn" id="btnReset">Chơi lại</button>
+  </footer>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/cho-noi.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

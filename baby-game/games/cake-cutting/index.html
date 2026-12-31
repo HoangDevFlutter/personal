@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b3271f">
+<title>Chia Bánh</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Chia Bánh</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Các hộp bánh"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Bàn chia bánh" hidden>
+    <ul class="guests" id="guests"></ul>
+    <p class="say" id="say" role="status"></p>
+    <div class="window" id="window"><svg id="table" role="img"></svg></div>
+    <div class="tools" id="tools"><button class="label" id="ask">Bà chỉ</button><button class="label" id="again">Bánh mới</button><button class="label is-main" id="cut">Cắt<span class="cuts" id="cuts" role="img"></span></button></div>
+    <div class="after" id="after" hidden></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/cake-cutting.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

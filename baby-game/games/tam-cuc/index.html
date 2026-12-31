@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8d1c14">
+<title>Tam Cúc</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Tam Cúc</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Chọn chiếu"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Chiếu bài" hidden>
+    <div class="mat" id="mat">
+      <div class="seat is-left" id="seat-1"></div>
+      <div class="seat is-top" id="seat-2"></div>
+      <div class="seat is-right" id="seat-3"></div>
+      <div class="pile is-left" id="pile-1"></div>
+      <div class="pile is-top" id="pile-2"></div>
+      <div class="pile is-right" id="pile-3"></div>
+      <div class="pile is-mine" id="pile-0"></div>
+    </div>
+    <div class="mine">
+      <div class="line"><span class="score" id="seat-0"></span><p class="say" id="say" role="status"></p></div>
+      <div class="hand" id="hand" role="group" aria-label="Bài của bạn"></div>
+      <div class="buttons"><button id="memory">Nhớ bài</button><button id="hint">Mách nước</button><button class="main" id="lay"></button></div>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/tam-cuc.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a0c">
+<title>Đêm Ở Nhà Cổ</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="tren"><a class="khac" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a><button class="ten" id="menu"><b id="ten"></b><span id="gio"></span></button><button class="khac" id="mute"></button></header>
+  <div class="bao"><span class="via" id="via" role="img"></span><span class="dau"><b>Dầu</b><i id="dau"></i></span></div>
+  <div class="san"><canvas id="cv" aria-label="Gian giữa nhà cổ: cửa trái, tủ gương, cửa phải"></canvas><p class="loi" id="loi" role="status"></p></div>
+  <section class="ban" id="ban"><button class="cua" data-h="trai"><svg viewBox="0 0 24 40"><path d="M3 2h18v36H3zM7 6h10v13H7zM7 23h10v11H7z"/></svg><b>Cửa trái</b></button><div class="so" id="so" role="group" aria-label="Soi gương"></div><button class="cua" data-h="phai"><svg viewBox="0 0 24 40"><path d="M3 2h18v36H3zM7 6h10v13H7zM7 23h10v11H7z"/></svg><b>Cửa phải</b></button><button class="den" id="den"></button></section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/ma-xo.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

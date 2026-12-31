@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0618">
+<title>Xe Ôm Giờ Tan Tầm</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <canvas id="c" tabindex="0" role="application" aria-label="Đường phố đêm. Kéo ngang hoặc dùng mũi tên trái phải để lái."></canvas>
+  <header class="hud"><a class="ic" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M14.5 5L8 12l6.5 7"/></svg></a>
+    <div class="so"><b id="score">0</b><span id="lives"></span></div>
+    <div><button class="ic" id="mute"></button><button class="ic" id="dung" aria-label="Dừng xe" hidden><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div></header>
+  <p id="lenh" aria-live="assertive" hidden></p>
+  <section class="khach" id="khach" hidden><i id="mat"></i><div><p id="noi" aria-live="polite"></p><span class="boa"><i id="boa"></i></span></div></section>
+  <section class="cua" id="cua">
+    <h1><span>XE</span> <span class="om">ÔM</span></h1><p class="phu">giờ tan tầm</p>
+    <button class="ong chinh" id="go">Nổ máy</button>
+    <button class="ong" id="day">Ca đêm nay</button>
+    <div class="doi"><button class="ong nho" id="quen">Khách quen</button><button class="ong nho" id="gara">Gara</button></div>
+    <p class="ky" id="ky"></p>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/xe-om.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

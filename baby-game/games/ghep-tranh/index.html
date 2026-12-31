@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3d4a3a">
+<title>Ghép Tranh Quê</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="tren"><a class="son" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a><div class="ten"><b id="ten"></b><span id="phu"></span></div><button class="son" id="mute"></button><button class="son" id="ds" aria-label="Phòng tranh"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></svg></button></header>
+  <div class="san"><canvas id="cv" tabindex="0" role="application" aria-label="Bàn ghép tranh. Kéo mảnh từ khay lên tranh. Phím mũi tên để chọn mảnh, Enter để máy đặt giúp mảnh đang chọn"></canvas><p class="loi" id="loi" role="status"></p><section class="xong" id="xong" hidden></section></div>
+  <footer class="duoi" id="duoi"><button class="nhan" id="vien" aria-pressed="false">Chỉ viền</button><button class="nhan" id="mau" aria-pressed="false">Xem tranh</button><button class="nhan" id="goi">Gợi ý</button></footer>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/ghep-tranh.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

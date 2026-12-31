@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a9492c">
+<title>Ô Ăn Quan</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="phan" aria-hidden="true"><filter id="phan" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="1" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.6"/><feComposite in="d" operator="in"/></filter></svg>
+<main class="game" id="game">
+  <header class="hud">
+    <a class="ic" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M14.5 5L8 12l6.5 7"/></svg></a>
+    <button class="mode" id="mode"></button>
+    <button class="ic" id="help" aria-label="Luật chơi"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1-1.5 2.3M12 18.5v.1"/></svg></button>
+    <button class="ic" id="mute"></button>
+  </header>
+  <section class="yard" id="yard">
+    <div class="side top" id="side1"><b></b><span></span></div>
+    <div class="board" id="board" role="group" aria-label="Bàn ô ăn quan"></div>
+    <div class="side bot" id="side0"><b></b><span></span></div>
+    <div id="stones" aria-hidden="true"></div>
+    <div id="hand" aria-hidden="true"></div>
+    <div id="arrows"></div>
+  </section>
+  <footer><p id="say" aria-live="polite"></p><button class="ve" id="undo">Đi lại</button><button class="ve" id="again">Ván mới</button></footer>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/o-an-quan.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

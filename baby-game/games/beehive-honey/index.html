@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15110f">
+<title>Tổ Ong Rừng Tràm</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="inks" aria-hidden="true"><defs id="inks"></defs></svg>
+<main class="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Tổ Ong Rừng Tràm</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn cánh rừng"></nav>
+  <section class="play" id="play" aria-label="Tổ ong" hidden>
+    <div class="status"><span id="honey" class="honey"></span><span id="left"></span></div>
+    <div class="board"><svg id="comb" tabindex="0" role="application" aria-label="Tổ ong. Mũi tên để chọn chỗ, phím cách để xoay, Enter để đặt"></svg><button class="center" id="center" hidden>Xem cả tổ</button></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="tray">
+      <button class="turner" id="turn-left" aria-label="Xoay ngược"><svg viewBox="0 0 24 24"><path d="M5 11a7.500 7.500 0 1 1 2.500 6M5 4.500V11h6.500"/></svg></button>
+      <button class="present" id="present"></button>
+      <button class="turner" id="turn-right" aria-label="Xoay xuôi"><svg viewBox="0 0 24 24"><path d="M19 11a7.500 7.500 0 1 0-2.500 6M19 4.500V11h-6.500"/></svg></button>
+      <div class="coming" id="coming" aria-label="Hai mảnh kế tiếp"></div>
+      <button class="undo" id="undo">Nhấc lên</button>
+      <button class="put" id="put">Đặt</button>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/beehive-honey.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

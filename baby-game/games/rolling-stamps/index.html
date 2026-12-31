@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2c6469">
+<title>Con Dấu Lăn</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Con Dấu Lăn</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Sổ vải"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Tấm vải" hidden>
+    <div class="window" id="window"><svg id="board" role="img"></svg></div>
+    <div class="foot" id="foot">
+      <p class="say" id="say" role="status"></p>
+      <div class="controls">
+        <div class="side"><button class="cloth" id="undo">Lùi</button><button class="cloth" id="again">In lại</button></div>
+        <div class="cross" role="group" aria-label="Lăn khối gỗ"><button class="arm" id="north"></button><button class="arm" id="west"></button><p class="rolls" id="rolls"></p><button class="arm" id="east"></button><button class="arm" id="south"></button></div>
+        <div class="side"><button class="cloth" id="ask">Nhờ bà</button></div>
+      </div>
+    </div>
+    <div class="after" id="after" hidden></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/rolling-stamps.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

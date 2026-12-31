@@ -1,0 +1,1 @@
+importScripts("logic.js"),onmessage=s=>{postMessage({id:s.data.id,r:self.CoTuong.lamViec(s.data)})};

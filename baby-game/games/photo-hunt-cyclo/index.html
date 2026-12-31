@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cfc4a6">
+<title>Xích Lô Phố Cổ</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Xích Lô Phố Cổ</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Các phố"></section>
+  <section class="note" id="note" aria-label="Những tấm cần chụp" hidden></section>
+  <section class="play" id="play" aria-label="Trên xe" hidden>
+    <div class="window" id="window"><canvas id="street" tabindex="0" role="img" aria-label="Phố đang trôi qua. Mũi tên để ngắm, giữ phím cách rồi buông để chụp."></canvas></div>
+    <div class="side"><div class="strip" id="strip"></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="foot"><span class="film-left" id="film"></span><button class="label" id="develop">Rửa ảnh</button></div></div>
+  </section>
+  <section class="album" id="album" aria-label="Ảnh vừa rửa" hidden></section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/photo-hunt-cyclo.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

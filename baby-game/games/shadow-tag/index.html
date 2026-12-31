@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8c537">
+<title>Trốn Nắng</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Trốn Nắng</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Các sân"></section>
+  <section class="play" id="play" aria-label="Trong sân" hidden>
+    <div class="sun" id="sun"></div>
+    <div class="room"><div class="board" id="board" tabindex="0" role="application" aria-label="Sân nắng. Mũi tên để đi, phím cách để đứng đợi."><div class="yard" id="yard"></div></div></div>
+    <p class="spoken" id="spoken" aria-live="polite"></p>
+    <div class="foot" id="foot"><p class="say" id="say" role="status"></p><div class="choices"><button class="slab" id="wait">Đợi</button><button class="slab" id="undo">Lùi</button><button class="slab" id="again">Đi lại</button><button class="slab" id="ask">Mách</button></div></div>
+    <div class="after" id="after" hidden></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/shadow-tag.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

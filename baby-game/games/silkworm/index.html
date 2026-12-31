@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4ead2">
+<title>Tằm Ăn Dâu</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Tằm Ăn Dâu</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Rương lụa"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Lá dâu" hidden>
+    <p class="state" id="state"></p>
+    <div class="window" id="window"><svg id="board" role="img"></svg></div>
+    <div class="foot" id="foot">
+      <p class="say" id="say" role="status"></p>
+      <div class="tools"><button class="petal" id="ask">Nhờ bà</button><button class="petal" id="again">Lá mới</button><button class="petal" id="undo">Lùi</button></div>
+    </div>
+    <div class="after" id="after" hidden></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/silkworm.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

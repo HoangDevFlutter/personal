@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17457f">
+<title>Bắc Cầu Tre</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="tren"><a class="o" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a><div class="ten"><b id="ten"></b><span id="gia"></span></div><button class="o" id="mute"></button><button class="o" id="dung" aria-label="Tập bản vẽ"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button></header>
+  <div class="giay" id="giay"><canvas id="c" tabindex="0" role="application" aria-label="Bản vẽ cầu. Kéo từ một nút tới ô khác để đặt thanh. Bàn phím: mũi tên dời con trỏ, Enter đặt đầu và cuối thanh, X xóa, 1 tới 3 chọn vật liệu, phím cách cho xe qua."></canvas><p class="noi" id="noi" role="status"></p></div>
+  <section class="kho" id="kho" aria-label="Vật liệu và đồ nghề"></section>
+  <footer class="duoi"><button id="lui" aria-label="Lùi một nét"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg></button><button id="goi">Hỏi thợ cả</button><button class="qua" id="qua">Cho qua cầu</button></footer>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/cau-tre.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

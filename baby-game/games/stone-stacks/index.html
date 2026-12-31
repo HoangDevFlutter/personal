@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#efeadd">
+<title>Xếp Đá</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Xếp Đá</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Chọn bức tranh"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Bờ suối" hidden>
+    <div class="words"><p class="aim" id="aim"></p><p class="say" id="say" role="status"></p></div>
+    <div class="stream" id="stream"><svg id="picture" aria-hidden="true"></svg></div>
+    <div class="pile" id="pile"></div>
+    <div class="hands" id="hands">
+      <button class="leaf" id="take-off">Dỡ</button>
+      <button class="leaf is-turn" id="turn-back" aria-label="Xoay sang mặt trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.5 10a7.5 7.5 0 1 1-1 5"/></svg></button>
+      <button class="seal" id="release">Buông tay</button>
+      <button class="leaf is-turn" id="turn-on" aria-label="Xoay sang mặt sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v5h-5M18.5 10a7.5 7.5 0 1 0 1 5"/></svg></button>
+      <button class="leaf" id="ask">Hỏi</button>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/stone-stacks.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

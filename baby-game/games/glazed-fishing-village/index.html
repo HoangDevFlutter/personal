@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24509c">
+<title>Làng Chài Men Lam</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="bowl" id="home" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Làng Chài Men Lam</h1>
+    <button class="bowl" id="mute"></button>
+  </header>
+  <nav class="dresser" id="dresser" aria-label="Chọn đảo"></nav>
+  <section class="island" id="island" hidden>
+    <ul class="goals" id="goals" aria-label="Làng cần"></ul>
+    <div class="board-room"><div class="board" id="board" tabindex="0" role="application" aria-label="Đảo. Mũi tên để đi, Enter để nhấc và đặt, N gọi sóng, Z hoàn tác"></div></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="panel">
+      <div class="waves" id="waves"></div>
+      <div class="tally" id="tally"></div>
+      <button class="tile-button" id="undo">Hoàn tác</button>
+      <button class="tile-button" id="discard">Thả biển</button>
+      <button class="tile-button" id="restart">Làm lại</button>
+      <button class="tile-button" id="leave">Đảo khác</button>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/glazed-fishing-village.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

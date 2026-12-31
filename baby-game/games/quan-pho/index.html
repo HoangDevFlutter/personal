@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16323a">
+<title>Quán Phở 5 Giờ Sáng</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="bien"><a class="nut" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></a><div class="hieu"><b>PHỞ</b><span id="ngay"></span><i id="gio"></i></div><div class="tien" id="tien" aria-label="Tiền hôm nay"></div><button class="nut" id="mute"></button><button class="nut" id="dung" aria-label="Dừng"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></header>
+  <section class="khach" id="khach" aria-label="Khách"></section>
+  <p class="nhac" id="nhac" role="status"></p>
+  <section class="bep">
+    <div class="tos" id="tos" aria-label="Tô"></div>
+    <div class="ros" id="ros" aria-label="Rổ trụng"></div>
+    <div class="khay" id="khay" aria-label="Món"></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/quan-pho.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

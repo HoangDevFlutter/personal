@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6b84c">
+<title>Gạch Bông</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="hien"><a class="chop nho" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M14.5 5L8 12l6.5 7"/></svg></a>
+    <div class="phu"><b id="score">0</b><span id="best"></span></div>
+    <button class="chop nho" id="mute"></button></header>
+  <p id="nhac" aria-live="polite"></p>
+  <canvas id="c" tabindex="0" role="application" aria-label="Nền nhà 8 nhân 8. Phím 1, 2, 3 chọn khối, mũi tên di chuyển, Enter đặt, C dùng bay cạy gạch."></canvas>
+  <footer><button class="chop" id="moi"><span>Ván mới</span></button><button class="bay" id="bay"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M35 2v8" stroke="#5b3a1c" stroke-width="4" stroke-linecap="round"/><path d="M29 9h12l2 22H27z" fill="#a8642c" stroke="#3d2410" stroke-width="2.5" stroke-linejoin="round"/><path d="M35 31v7" stroke="#3d2410" stroke-width="5"/><path d="M15 38h40L35 68z" fill="#c9d1d4" stroke="#3d2410" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 42h16L30 56z" fill="#eef3f4"/></svg><b id="sobay"></b></button><button class="chop" id="ngay"></button><button class="chop" id="kieu"></button></footer>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/khoi-gach.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

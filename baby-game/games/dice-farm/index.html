@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fdfcf5">
+<title>Xúc Xắc Nhà Nông</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Xúc Xắc Nhà Nông</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn cuốn sổ"></nav>
+  <section class="play" id="play" aria-label="Trang sổ" hidden>
+    <div class="months" id="months"></div>
+    <div class="page">
+      <section class="rice" aria-label="Ruộng lúa"><h2>Ruộng lúa <small id="points-rice"></small></h2><div id="rice"></div></section>
+      <section class="ducks" aria-label="Ao vịt"><h2>Vịt <small id="points-duck"></small></h2><div id="ducks"></div></section>
+      <section class="beds" aria-label="Vườn rau"><h2>Vườn rau <small id="points-bed"></small></h2><div id="beds"></div></section>
+      <section class="ditch" aria-label="Con mương"><h2>Mương <small id="points-ditch"></small></h2><button id="ditch"></button></section>
+    </div>
+    <div class="hand">
+      <p class="say" id="say" role="status"></p>
+      <div class="dice" id="dice" role="group" aria-label="Năm viên xúc xắc"></div>
+      <div class="gifts" id="gifts"></div>
+      <div class="tools"><button id="throw"></button><button id="undo">Tẩy</button><button class="end" id="end">Hết tháng</button></div>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/dice-farm.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

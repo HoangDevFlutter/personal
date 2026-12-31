@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16305f">
+<title>Rùa Con Về Biển</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Rùa Con Về Biển</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Những bãi rùa"></section>
+  <section class="play" id="play" aria-label="Bãi biển" hidden>
+    <div class="sky"><span class="saved" id="saved" aria-label="Rùa đã về biển"></span><div class="night-line" aria-hidden="true"><i id="moon"></i></div></div>
+    <div class="window" id="window"><canvas id="beach" tabindex="0" role="img" aria-label="Bãi cát đêm trăng, vạch rãnh bằng ngón tay"></canvas><div class="after" id="after" hidden></div></div>
+    <p class="say" id="say" role="status"></p>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/baby-turtles.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

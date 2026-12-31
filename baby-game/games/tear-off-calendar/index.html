@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5d97a6">
+<title>Bóc Lịch</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="stub" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a>
+    <button class="title" id="menu"><b>Bóc Lịch</b><span id="count"></span></button>
+    <button class="stub" id="mute"></button>
+  </header>
+  <div class="block" id="block">
+    <div class="binding" aria-hidden="true"></div>
+    <article class="page" id="page">
+      <header class="date" id="date"></header>
+      <h1 id="theme"></h1>
+      <div class="grid" id="grid"><svg id="ink" aria-hidden="true"></svg><div class="cells" id="cells" role="group" aria-label="Các tiếng trên tờ lịch"></div></div>
+      <ul class="phrases" id="phrases"></ul>
+      <p class="missing" id="missing"></p>
+      <p class="saying" id="saying"></p>
+    </article>
+  </div>
+  <p class="note" id="note" role="status"></p>
+  <nav class="actions">
+    <button id="hint">Gợi ý</button>
+    <button id="booklet">Sổ câu hay</button>
+  </nav>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/tear-off-calendar.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

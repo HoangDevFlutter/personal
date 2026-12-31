@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4b4f43">
+<title>Cờ Gánh</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="stone" id="home" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Cờ Gánh</h1>
+    <button class="stone" id="mute"></button>
+  </header>
+  <nav class="yard" id="yard" aria-label="Chọn cách chơi"></nav>
+  <section class="play" id="play" hidden>
+    <div class="sides" id="sides"></div>
+    <div class="slab" id="slab"><svg id="board" class="board" aria-hidden="true"></svg><div class="points" id="points" role="group" aria-label="Bàn cờ"></div></div>
+    <div class="below">
+      <p class="say" id="say" role="status"></p>
+      <div class="acts"><button class="act" id="undo">Lùi lại</button><button class="act" id="hint">Gợi ý</button><button class="act" id="leave">Nghỉ</button></div>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/carrying-pole-chess.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

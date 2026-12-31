@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160c08">
+<title>Giữ Làng</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="dau"><a class="nut" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M14.5 5L8 12l6.5 7"/></svg></a>
+    <button class="so" aria-label="Chọn trận"><span id="thoc"></span><span id="mang"></span><span id="dot"></span><svg class="mui" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button>
+    <button class="nut" id="nhanh" aria-label="Chạy nhanh gấp đôi" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 6l7 6-7 6zM13 6l7 6-7 6z"/></svg></button><button class="nut" id="mute"></button></header>
+  <canvas id="c" tabindex="0" role="application" aria-label="Bản đồ làng. Mũi tên chọn ô, 1 tới 4 dựng chốt, G cho Gióng ăn hoặc ra trận, phím cách gọi giặc."></canvas>
+  <button id="giongnoi" hidden>Gióng ra trận!</button>
+  <p id="noi" aria-live="polite"></p>
+  <footer id="khay"></footer>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/thu-thanh.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

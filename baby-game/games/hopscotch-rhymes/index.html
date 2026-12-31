@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4d5461">
+<title>Nhảy Lò Cò</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="filters"><filter id="chalk-edge"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="4.5"/></filter></svg>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="chalk-button" id="home" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Nhảy Lò Cò</h1>
+    <button class="chalk-button" id="mute"></button>
+  </header>
+  <nav class="court" id="court" aria-label="Chọn bài đồng dao"></nav>
+  <div class="street" id="street" hidden>
+    <canvas id="pavement" tabindex="0" role="application" aria-label="Sân lò cò. Mũi tên trái và phải là hai chân, phím cách là cả hai chân"></canvas>
+    <button class="chalk-button" id="pause" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/hopscotch-rhymes.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

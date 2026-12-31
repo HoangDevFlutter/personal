@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#30353b">
+<title>Ngõ Kẹt Xe</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="paint" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Ngõ Kẹt Xe</h1>
+    <button class="paint" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn ngõ"></nav>
+  <section class="play" id="play" hidden>
+    <div class="stage"><svg class="alley" id="alley" role="group" aria-label="Trong ngõ"></svg></div>
+    <div class="below">
+      <p class="count" id="count"></p>
+      <p class="say" id="say" role="status"></p>
+      <div class="tools">
+        <button class="tool" id="undo"><svg viewBox="0 0 40 40"><path d="M9 14h14a9 9 0 0 1 0 18h-9M16 6l-8 8 8 8"/></svg>Lùi</button>
+        <button class="tool" id="again"><svg viewBox="0 0 40 40"><path d="M32 20a12 12 0 1 1-4-9M29 4v8h-8"/></svg>Làm lại</button>
+        <button class="tool" id="hint"><svg viewBox="0 0 40 40"><path d="M6 20h26M22 9l11 11-11 11"/></svg>Mách</button>
+      </div>
+    </div>
+  </section>
+  <section class="helmet" id="helmet" hidden>
+    <svg class="helmet-picture" id="helmet-picture" viewBox="16 20 368 320" role="group" aria-label="Mũ bảo hiểm"></svg>
+    <div class="bench">
+      <p class="lesson">Chạm nhãn để dán. Kéo để dời, chạm để xoay, kéo ra ngoài để gỡ.</p>
+      <div class="tray" id="tray"></div>
+      <button class="road-sign is-next" id="helmet-done"><b>Xong</b></button>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/alley-jam.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

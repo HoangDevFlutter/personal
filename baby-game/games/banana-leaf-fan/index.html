@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9291c">
+<title>Thằng Bờm Đổi Quạt</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Bờm Đổi Quạt</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Các làng"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Bản đồ làng" hidden>
+    <div class="window" id="window"><svg id="map" role="img"></svg></div>
+    <div class="foot" id="foot">
+      <div class="talk"><p class="say" id="say" role="status"></p><button class="paint is-main" id="go">Đổi</button></div>
+      <div class="bag"><ol id="bag" aria-label="Túi của Bờm"></ol><p id="steps"></p></div>
+      <div class="tools"><button class="paint" id="undo">Lùi</button><button class="paint" id="clear">Từ đầu</button><button class="paint" id="ask">Nhờ Cuội</button></div>
+    </div>
+    <div class="after" id="after" hidden></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/banana-leaf-fan.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

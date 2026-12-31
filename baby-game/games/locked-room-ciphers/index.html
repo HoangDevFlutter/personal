@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>Mật Mã Phòng Kín</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="gradients" width="0" height="0" aria-hidden="true"></svg>
+<main class="game">
+  <header class="top-bar">
+    <a class="round" id="home" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Mật Mã Phòng Kín</h1>
+    <button class="round" id="mute"></button>
+  </header>
+  <nav class="reel" id="reel" aria-label="Chọn phòng"></nav>
+  <div class="stage" id="stage" hidden>
+    <div class="screen" id="screen">
+      <svg id="scene" viewBox="0 0 400 500" role="group" aria-label="Căn phòng"></svg>
+      <div class="beam" id="beam" hidden></div>
+    </div>
+    <div class="panel">
+      <p class="caption" id="caption" role="status"></p>
+      <div class="tools">
+        <button class="tool" id="notebook">Sổ tay</button>
+        <button class="tool" id="hint">Gợi ý</button>
+        <button class="tool" id="leave">Phòng khác</button>
+      </div>
+    </div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/locked-room-ciphers.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

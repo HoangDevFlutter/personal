@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a1430">
+<title>Nặn Tò He</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <canvas id="c" tabindex="0" role="application" aria-label="Bàn nặn bột. Bàn phím: chọn màu rồi bấm phím cách để nặn."></canvas>
+  <header class="tren"><a class="bt" id="nha" href="../../index.html" aria-label="Về Kho Game, giữ lâu"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-5H9v5H4z" fill="#fff"/></svg></a><p id="viec" role="status"></p><button class="bt" id="mute"></button><button class="bt" id="vegian" aria-label="Về giàn tò he"><svg viewBox="0 0 24 24"><path d="M4 16h16v5H4z" fill="#fff"/><path d="M7 16V9m5 7V7m5 9V9"/><circle cx="7" cy="6.500" r="2.800" fill="#fff"/><circle cx="12" cy="4.500" r="2.800" fill="#fff"/><circle cx="17" cy="6.500" r="2.800" fill="#fff"/></svg></button></header>
+  <section class="gian" id="gian" aria-label="Giàn tò he"></section>
+  <section class="khay" id="khay" aria-label="Bột màu"></section>
+  <section class="dung-cu" id="dungcu" aria-label="Đồ nghề"></section>
+  <section class="xong" id="xong"></section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/to-he.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

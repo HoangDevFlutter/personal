@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a8c93">
+<title>Robot Đi Chợ</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="tren"><a class="tab" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a><div class="ten"><b id="ten"></b><span id="phu"></span></div><button class="tab" id="mute"></button><button class="tab" id="ds" aria-label="Chọn phiên chợ"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button></header>
+  <p class="loi" id="loi" role="status"></p>
+  <div class="san"><canvas id="cv" role="img" aria-label="Khu chợ"></canvas></div>
+  <section class="bang" id="bang" aria-label="Băng lệnh"></section>
+  <section class="phim" id="phim" aria-label="Các lệnh"></section>
+  <footer class="duoi"><button class="can" id="chay">Lên dây</button><button class="can" id="buoc">Từng bước</button><button class="can" id="goi">Gợi ý</button></footer>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/robot-nho.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

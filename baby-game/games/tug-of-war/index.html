@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8281e">
+<title>Kéo Co Làng Trên Làng Dưới</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Kéo Co</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn trận"></nav>
+  <section class="play" id="play" aria-label="Sân kéo co" hidden>
+    <div class="half half-1"><svg class="scene" id="scene-1" aria-hidden="true"></svg><button class="pad" id="pad-1" aria-label="Trống của Làng Trên, phím L"><span class="skin"><i class="ring"></i><b class="word"></b></span></button></div>
+    <div class="half half-0"><svg class="scene" id="scene-0" aria-hidden="true"></svg><button class="pad" id="pad-0" aria-label="Trống của bạn, phím cách hoặc phím A"><span class="skin"><i class="ring"></i><b class="word"></b></span></button></div>
+    <div class="banner" id="banner" hidden><div class="facing" id="banner-mirror" aria-hidden="true"></div><h2 id="banner-title"></h2><p id="banner-text"></p><button id="banner-go"></button><button id="banner-leave" hidden>Nghỉ tay</button></div>
+    <div class="lesson" id="lesson" hidden><p id="lesson-text" role="status"></p><button id="skip-lesson">Bỏ qua</button></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/tug-of-war.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

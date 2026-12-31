@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#6c9440">
+<title>Dàn Nhạc Tre</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <a class="leaf" id="home" href="../../index.html" aria-label="Về Kho Game, nhấn giữ"><svg viewBox="0 0 24 24"><path d="M4 12 12 5l8 7M7 11v8h10v-8"/></svg></a>
+  <button class="leaf" id="mute"></button>
+  <span id="tip" role="status">Bố mẹ giữ nút lâu một chút</span>
+  <section class="stage" id="stage" aria-label="Đàn thú"></section>
+  <div class="conductor">
+    <button class="gong" id="band" aria-pressed="false" aria-label="Cả dàn cùng chơi"></button>
+    <button class="gong" id="songs" aria-pressed="false" aria-label="Tập bài hát"></button>
+  </div>
+  <section class="pads" id="pads" role="group"></section>
+  <div class="cards" id="cards" role="group" aria-label="Chọn bài" hidden></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/bamboo-orchestra.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

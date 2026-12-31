@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffdf6">
+<title>Hái Số</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><filter id="sap" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.5 3.5"/><feComposite in="d" operator="in"/></filter></svg>
+<main class="game" id="game">
+  <header class="dau"><a class="tay" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M14.5 5L8 12l6.5 7"/></svg></a>
+    <button class="nhan" id="nhan"><b id="lop"></b><span id="trang"></span></button>
+    <button class="tay xanh" id="mute"></button></header>
+  <section class="tranh" id="tranh"><svg id="ve" viewBox="0 -8 200 142" aria-hidden="true"></svg><p id="loi" aria-live="polite"></p></section>
+  <section class="de"><div class="gio"><b id="dich"></b></div><p id="tinh" aria-live="polite"></p></section>
+  <section class="cay" id="cay" role="group" aria-label="Bảng số"><svg id="day" aria-hidden="true"><polyline id="soi"/></svg></section>
+  <footer><button class="but" id="goi"><span>Gợi ý</span></button><button class="so" id="vo">Vở vẽ<small id="dem"></small></button></footer>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/hai-so.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

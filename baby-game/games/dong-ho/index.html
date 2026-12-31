@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8f2b1a">
+<title>Tranh Đông Hồ</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="tren"><a class="tr" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a><div class="ten"><b id="ten"></b><span id="dem"></span></div><button class="tr" id="mute"></button><button class="tr" id="dung" aria-label="Phiên chợ tranh"><svg viewBox="0 0 24 24"><path d="M2 5q10 4 20 0M5 7v12h5V8M14 8v11h5V7"/></svg></button></header>
+  <section class="giay"><canvas id="c" tabindex="0" role="application" aria-label="Tờ giấy điệp đang in"></canvas></section>
+  <aside class="ben"><button class="mau" id="mau" aria-label="Phóng to tranh mẫu"><canvas id="m"></canvas><span>Mẫu</span></button><button class="nut" id="lui">Lùi</button><button class="nut" id="goi">Hỏi nghệ nhân</button></aside>
+  <p class="noi" id="noi" role="status"></p>
+  <section class="muc" id="muc" aria-label="Bát mực"></section>
+  <section class="van" id="van" aria-label="Ván khắc"></section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/dong-ho.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

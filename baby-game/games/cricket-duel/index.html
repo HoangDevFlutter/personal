@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b3261e">
+<title>Dế Chọi</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="stamp" id="home" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Dế Chọi</h1>
+    <button class="stamp" id="mute"></button>
+  </header>
+  <section class="road" id="road">
+    <div class="shelf">
+      <button class="wide" id="box"></button>
+      <button class="wide is-daily" id="daily"></button>
+    </div>
+    <div class="labels" id="labels"></div>
+  </section>
+  <section class="duel" id="duel" hidden>
+    <div class="side is-theirs">
+      <div class="who"><button id="their-name"></button><span id="their-health"></span></div>
+      <div class="health"><i id="their-bar"></i></div>
+      <div class="lefts" id="their-left"></div>
+      <button class="habit" id="habit"></button>
+    </div>
+    <div class="arena" id="arena"></div>
+    <ol class="history" id="history" aria-label="Các miếng vừa đánh: trên là đối thủ, dưới là bạn"></ol>
+    <p class="say" id="say" role="status"></p>
+    <div class="side is-mine">
+      <div class="who"><button id="my-name"></button><span id="my-health"></span></div>
+      <div class="health"><i id="my-bar"></i></div>
+    </div>
+    <div class="hand" id="hand"></div>
+    <div class="aids">
+      <button class="aid" id="straw"></button>
+      <button class="aid" id="give-up">Rời sới</button>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/cricket-duel.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

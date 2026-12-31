@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17324d">
+<title>Kho Game</title>
+<link rel="icon" href="games/cho-noi/cover.svg">
+<link rel="stylesheet" href="shared/kit.css">
+<link rel="stylesheet" href="shared/hub.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><filter id="phan"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></svg>
+<header class="top">
+  <h1>Kho Game</h1>
+  <p id="count"></p>
+  <a class="all-games" href="all-games.html">Danh sách toàn bộ game</a>
+  <div class="ruler" id="ruler" role="group" aria-label="Lọc theo lứa tuổi"></div>
+  <p class="need" id="need" aria-live="polite"></p>
+</header>
+<main>
+  <section aria-labelledby="h3" id="dayBox"><h2 id="h3">Thử thách hôm nay</h2><div class="days" id="days"></div></section>
+  <section aria-labelledby="h4"><h2 id="h4">Chơi ngay</h2><div class="ke" id="ke"></div></section>
+  <section aria-labelledby="h1"><h2 id="h1">Xem kỹ từng game</h2><div class="play" id="play"></div></section>
+  <section aria-labelledby="h5"><h2 id="h5">Hướng dẫn chơi</h2><p class="hd-loi">Trong game nào cũng có nút dấu hỏi để mở lại phần này.</p><div class="hds" id="hds"></div></section>
+  <details class="sap"><summary><h2 id="h2">Sắp làm</h2><span id="soy"></span></summary><div class="ideas" id="ideas"></div></details>
+</main>
+<script src="shared/kit.js"></script>
+<script src="data/catalog.js"></script>
+<script src="shared/hub.js"></script>
+</body>
+</html>

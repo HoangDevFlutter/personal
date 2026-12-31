@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6d8b8">
+<title>Cá Chép Hóa Rồng</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <canvas id="c" tabindex="0" role="application" aria-label="Thác nước. Chạm vào chỗ muốn phóng tới rồi thả tay. Bàn phím: mũi tên để ngắm, phím cách để phóng."></canvas>
+  <header class="tren"><a class="an" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a><div class="hud"><b id="ten"></b><span id="ngoc" role="img"></span><span id="nhay"></span></div><button class="an" id="mute"></button><button class="an" id="dung" aria-label="Bản đồ thác"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button></header>
+  <p class="noi" id="noi" role="status"></p>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/ca-chep.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

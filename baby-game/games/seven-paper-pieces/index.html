@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2c14e">
+<title>Bảy Mảnh</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="cut" id="home" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Bảy Mảnh</h1>
+    <button class="cut" id="mute"></button>
+  </header>
+  <nav class="album" id="album" aria-label="Chọn hình"></nav>
+  <section class="desk" id="desk" hidden>
+    <svg class="table" id="table" tabindex="0" role="application" aria-label="Bàn xếp giấy"></svg>
+    <div class="below">
+      <p class="say" id="say" role="status"></p>
+      <div class="tools">
+        <button class="tool" id="turn-back" aria-label="Xoay ngược"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 3-5.7M4 3v5h5"/></svg><span>Ngược</span></button>
+        <button class="tool" id="turn" aria-label="Xoay xuôi"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-3-5.7M20 3v5h-5"/></svg><span>Xoay</span></button>
+        <button class="tool" id="flip"><svg viewBox="0 0 24 24"><path d="M12 3v18M9 7 3 17h6zM15 7l6 10h-6z"/></svg><span>Lật</span></button>
+        <button class="tool" id="lines"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 20 20 4M12 12l8 8"/></svg><span id="lines-name">Vạch</span></button>
+        <button class="tool" id="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14c-5-6-1-11 4-11s9 5 4 11l-1 2H9z"/></svg><span>Gợi ý</span></button>
+      </div>
+      <div class="links"><button class="leave" id="clear">Dọn bàn</button><button class="leave" id="other">Hình khác</button><button class="leave" id="leave">Cất vào tập</button></div>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/seven-paper-pieces.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

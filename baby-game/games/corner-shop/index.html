@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f56b0">
+<title>Tiệm Tạp Hóa</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="plate" id="home" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Tiệm Tạp Hóa</h1>
+    <button class="plate" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn cách chơi"></nav>
+  <section class="morning" id="morning" aria-label="Buổi sáng, nhập hàng" hidden>
+    <div class="notice" id="notice"></div>
+    <div class="shelf" id="shelf"></div>
+    <footer class="till">
+      <p class="say" id="say" role="status"></p>
+      <div class="till-row">
+        <button class="sign is-blue" id="improve">Sửa quán</button>
+        <button class="sign is-yellow" id="repeat">Như hôm qua</button>
+        <button class="sign is-red" id="open">Mở hàng</button>
+      </div>
+    </footer>
+  </section>
+  <section class="street" id="street" aria-label="Bán hàng" hidden>
+    <svg id="stage" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div class="counter">
+      <p class="takings" id="takings"></p>
+      <div class="stock" id="stock"></div>
+      <button class="sign is-yellow" id="hurry">Bán nhanh</button>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/corner-shop.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

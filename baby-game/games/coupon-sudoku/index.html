@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cdbf9c">
+<title>Sudoku Tem Phiếu</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="desk">
+  <header class="top-bar">
+    <a class="tab" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <button class="title" id="menu"><b id="goods"></b><span id="status"></span></button>
+    <button class="tab" id="mute"></button>
+  </header>
+  <section class="coupon">
+    <div class="band" id="band-top"></div>
+    <div class="grid" id="grid"><div class="backdrop" id="backdrop"></div><div class="cells" id="cells" role="group" aria-label="Lưới số"></div><p class="stamp" id="stamp" hidden>Đã duyệt</p></div>
+    <div class="band" id="band-bottom"></div>
+  </section>
+  <p class="note" id="note" role="status"></p>
+  <section class="console">
+    <nav class="tools">
+      <button id="notes" aria-pressed="false">Ghi chú</button>
+      <button id="erase">Xóa</button>
+      <button id="undo">Lùi</button>
+      <button id="hint">Gợi ý</button>
+    </nav>
+    <div class="pad" id="pad"></div>
+    <div class="advice" id="advice" hidden>
+      <p id="advice-text" role="status" tabindex="-1"></p>
+      <button id="follow">Làm theo</button>
+      <button id="dismiss">Tự làm</button>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/coupon-sudoku.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

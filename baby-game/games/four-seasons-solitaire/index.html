@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d4f55">
+<title>Xếp Bài Tứ Quý</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="cloud" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a>
+    <button class="title" id="menu"><b id="deal-name"></b><span id="home-count"></span></button>
+    <button class="cloud" id="mute"></button>
+  </header>
+  <div class="table" id="table" tabindex="0" role="application" aria-label="Bàn xếp bài"></div>
+  <div class="advice"><p id="message" role="status"></p><button id="rescue" hidden></button></div>
+  <nav class="actions">
+    <button id="undo">Lùi lại</button>
+    <button id="hint">Gợi ý</button>
+    <button id="finish">Xếp nốt</button>
+  </nav>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/four-seasons-solitaire.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

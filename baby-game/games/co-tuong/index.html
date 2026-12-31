@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c1310">
+<title>Cờ Tướng Gốc Đa</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="tren"><a class="khuy" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a><div class="doi" id="doi"></div><button class="khuy" id="mute"></button><button class="khuy" id="dung" aria-label="Quán cờ: chọn đối thủ, thế cờ"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
+  <p class="loi" id="loi" role="status"></p>
+  <section class="ban"><canvas id="c" tabindex="0" role="application" aria-label="Bàn cờ tướng. Chạm quân rồi chạm chỗ muốn đi. Bàn phím: mũi tên và phím cách."></canvas></section>
+  <p class="tin" id="tin"></p>
+  <section class="day" id="day"></section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/co-tuong.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b2f17">
+<title>Có Đôi Có Cặp</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="ring" id="home" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Có Đôi Có Cặp</h1>
+    <button class="ring" id="mute"></button>
+  </header>
+  <nav class="shop" id="shop"></nav>
+  <section class="room" id="room" hidden>
+    <div class="players" id="players"></div>
+    <div class="cabinet" id="cabinet"></div>
+    <p class="say" id="say" role="status"></p>
+    <div class="tools">
+      <button class="plaque" id="peek"></button>
+      <button class="plaque" id="leave">Chọn tủ khác</button>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/matching-drawers.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

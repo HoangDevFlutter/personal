@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c7322b">
+<title>Bi Nảy Hội Làng</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="knob" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Bi Nảy Hội Làng</h1>
+    <button class="knob" id="mute"></button>
+  </header>
+  <nav class="front" id="front" aria-label="Chọn bàn"></nav>
+  <section class="play" id="play" aria-label="Bàn bi nảy" hidden>
+    <div class="backglass">
+      <div class="reels" id="score" role="img"></div>
+      <p class="counts"><b id="ball"></b><b id="factor"></b></p>
+      <ul class="games" id="games"></ul>
+      <p class="news" id="news" role="status"></p>
+    </div>
+    <div class="cabinet"><canvas id="field"></canvas></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/festival-pinball.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

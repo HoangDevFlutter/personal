@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7ecd9">
+<title>Hai Chị Em</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Hai Chị Em</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Chọn áo"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Hai sân" hidden>
+    <p class="say" id="say" role="status"></p>
+    <p class="spoken" id="spoken" role="status"></p>
+    <div class="dress" id="dress"><svg id="yards" role="img"></svg></div>
+    <div class="desk">
+      <p class="steps" id="steps"></p>
+      <div class="pad" id="pad" role="group" aria-label="Bước đi"></div>
+      <div class="tools"><button id="undo">Lùi</button><button id="again">Lại từ đầu</button><button id="hint">Gợi ý</button></div>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/two-sisters.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#efe4c8">
+<title>Đi Hái Nấm</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game">
+  <header class="top-bar">
+    <a class="ink" id="home" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="title">Đi Hái Nấm</h1>
+    <button class="ink" id="mute"></button>
+  </header>
+  <nav class="book" id="book" aria-label="Chọn khu rừng"></nav>
+  <section class="walk" id="walk" hidden>
+    <div class="status" id="status"></div>
+    <svg class="floor" id="floor" tabindex="0" role="application" aria-label="Sàn rừng"></svg>
+    <div class="below">
+      <p class="say" id="say" role="status"></p>
+      <div class="tools">
+        <button class="tool" id="turn"><svg viewBox="0 0 24 24"><path d="M4 20C4 9 10 4 20 4c0 10-5 16-16 16zM4 20 14 10"/></svg><span>Lật lá</span></button>
+        <button class="tool" id="mark"><svg viewBox="0 0 24 24"><path d="M3 12C3 6 8 4 12 4s9 2 9 8zM10 12v8h4v-8"/></svg><span>Đánh dấu</span></button>
+        <button class="tool" id="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14c-5-6-1-11 4-11s9 5 4 11l-1 2H9z"/></svg><span id="hint-name">Gợi ý</span></button>
+      </div>
+      <button class="leave" id="leave">Gấp sổ lại</button>
+    </div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/mushroom-forest.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

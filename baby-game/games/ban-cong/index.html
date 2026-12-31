@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5a5c">
+<title>Ban Công Xanh</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="tren"><a class="vien" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></a><div class="ten"><b id="ten"></b><span id="xu"></span></div><button class="vien" id="mute"></button></header>
+  <div class="san"><canvas id="cv" tabindex="0" role="application" aria-label="Ban công. Mũi tên trái phải để chọn chậu, Enter để chăm cây đang chọn"></canvas><p class="loi" id="loi" role="status"></p><section class="the" id="the" hidden></section></div>
+  <nav class="duoi"><button class="o" id="hat"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11C12 6 8 4 4 4c0 5 3 7 8 7zM12 13c0-4 3-6 8-6 0 4-3 6-8 6z"/></svg><b>Hạt và đồ</b></button><button class="o" id="so"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 4v16M13 9h3M13 13h3"/></svg><b>Sổ khách</b></button><button class="o" id="kham"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 11h8V4M11 11h10M8 11v9M15 11v9"/></svg><b>Tranh khảm</b></button></nav>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/ban-cong.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

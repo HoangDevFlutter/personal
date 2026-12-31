@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1b3a">
+<title>Tiêu Dao Lộ</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="tren"><a class="cuc" href="../../index.html" aria-label="Về Kho Game"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8"/></svg></a><div class="ten"><b id="ten"></b><span id="mua"></span></div><button class="cuc" id="mute"></button><button class="cuc" id="dung" aria-label="Dừng, mở rương vải"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></header>
+  <section class="so" id="so"></section>
+  <canvas class="khung" id="vai" aria-hidden="true"></canvas>
+  <section class="chuyen" aria-live="polite"><b id="ai"></b><p id="loi"></p></section>
+  <div class="ban"><div class="the" id="the"><canvas id="mat" width="560" height="560" aria-hidden="true"></canvas><span class="nhan" id="nhan"></span></div><p class="nhac" id="nhac" role="status"></p></div>
+  <footer class="chon"><button id="a"></button><button id="b"></button></footer>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/tieu-bao.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dcd8cf">
+<title>Thủy Triều</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="../../shared/kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" id="game">
+  <header class="top-bar">
+    <a class="corner" id="home" href="../../index.html" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 id="title">Thủy Triều</h1>
+    <button class="corner" id="mute"></button>
+  </header>
+  <section class="front" id="front" aria-label="Kệ mô hình"></section>
+  <section class="play" id="play" tabindex="-1" aria-label="Bãi biển" hidden>
+    <div class="window" id="window"><svg id="board" role="img"></svg></div>
+    <p class="state" id="state"></p>
+    <div class="foot" id="foot">
+      <svg class="tide" id="tide" role="img" aria-label="Mực nước mười bốn giờ tới, kéo để xem trước"></svg>
+      <p class="say" id="say" role="status"></p>
+      <div class="tools"><button class="plank" id="ask">Nhờ ông</button><button class="plank" id="again">Đi lại</button><button class="plank" id="undo">Lùi</button><button class="plank is-main" id="wait">Đợi</button></div>
+    </div>
+    <div class="after" id="after" hidden></div>
+  </section>
+</main>
+<script src="../../shared/sound.js"></script>
+<script src="../../shared/sound-profiles.js"></script>
+<script src="../../shared/kit.js"></script>
+<script src="../../data/guides/low-tide.js"></script>
+<script src="../../shared/huong-dan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
